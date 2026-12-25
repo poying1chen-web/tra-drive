@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
+<meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -59,11 +60,39 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:4px;border-
 .res div{padding:3px 0;border-bottom:1px solid #1f3552}
 .stars{font-size:30px;color:#ffcf4a;letter-spacing:4px}
 @media (max-width:700px){#spdc{width:150px;height:150px}.pnl{min-width:120px;font-size:12px}.pnl .v{font-size:18px}#mc{height:290px;width:84px}#btns{right:108px}.rb{width:70px;font-size:13px}#tl{min-width:0}#clk{font-size:20px}#mini{display:none}}
+/* 意見箱（左上角）與遊玩人數（右上角） */
+#fbBtn{position:fixed;left:12px;top:max(10px,env(safe-area-inset-top));z-index:60;background:#c8102e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#fbBtn:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
+#tl{top:calc(max(10px,env(safe-area-inset-top)) + 44px)}
+#plays{position:fixed;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 46px);z-index:60;background:rgba(8,18,32,.82);border:1px solid #2a4366;color:#dfe9f5;border-radius:10px;padding:6px 12px;font-size:13px;pointer-events:none;display:none}
+#plays b{color:#ffcf4a;font-size:15px}
+#fbWrap{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#fbWrap.on{display:flex}
+#fbBox{width:min(460px,100%);background:#0f1b2b;color:#e8eef5;border:1px solid #2a4366;border-radius:14px;padding:18px}
+#fbBox h3{margin:0 0 6px;font-size:20px}#fbBox p{margin:0 0 12px;font-size:13px;color:#a9bbcf}
+#fbBox label{display:block;font-size:13px;margin:8px 0 4px;color:#c9d6e4}
+#fbBox input,#fbBox textarea{width:100%;font:16px/1.4 inherit;background:#08121f;color:#fff;border:1px solid #33506f;border-radius:8px;padding:8px 10px}
+#fbBox textarea{min-height:120px;resize:vertical}
+#fbRow{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+#fbRow button{min-height:44px;padding:0 18px;border-radius:10px;border:0;font:600 15px inherit;cursor:pointer}
+#fbSend{background:#c8102e;color:#fff}#fbClose{background:#2a3b52;color:#e8eef5}
+#fbMsg{font-size:13px;margin-top:10px;min-height:18px}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 
+<button id="fbBtn" type="button">意見箱</button>
+<div id="plays">累計遊玩 <b id="plN">—</b> 次・玩家 <b id="plP">—</b> 人</div>
+<div id="fbWrap" role="dialog" aria-modal="true" aria-labelledby="fbT"><div id="fbBox">
+  <h3 id="fbT">意見箱</h3>
+  <p>發現問題、想要的新功能或車站，都歡迎留言給開發者。</p>
+  <label for="fbName">稱呼（可不填）</label><input id="fbName" maxlength="40" autocomplete="nickname">
+  <label for="fbContact">聯絡方式（可不填，需要回覆時再填）</label><input id="fbContact" maxlength="80">
+  <label for="fbText">意見內容</label><textarea id="fbText" maxlength="1500" placeholder="例如：希望加入阿里山林鐵、某某站的月台不對……"></textarea>
+  <div id="fbRow"><button id="fbClose" type="button">關閉</button><button id="fbSend" type="button">送出</button></div>
+  <div id="fbMsg" aria-live="polite"></div>
+</div></div>
 <div class="hud" id="tl"><div id="clk">08:00:00</div><div id="nxt"></div><div id="dly"></div></div>
 <div class="hud" id="msg"></div>
 <div class="hud" id="tbw" style="position:fixed;left:50%;top:10px;transform:translateX(-50%);display:none;text-align:center;padding:8px 14px;font-size:15px;line-height:1.5;z-index:6"></div>
@@ -169,7 +198,7 @@ const EN={'基隆':"Keelung",'三坑':"Sankeng",'八堵':"Badu",'七堵':"Qidu",
 const EXPRESS=new Set(['基隆', '七堵', '汐止', '南港', '松山', '台北', '板橋', '樹林', '桃園', '中壢', '楊梅', '湖口', '竹北', '新竹', '竹南', '苗栗', '豐原', '台中', '彰化', '員林', '田中', '二水', '斗六', '斗南', '嘉義', '新營', '隆田', '善化', '台南', '岡山', '新左營', '高雄', '鳳山', '屏東', '潮州', '枋寮', '大武', '金崙', '太麻里', '知本', '台東', '關山', '池上', '富里', '玉里', '瑞穗', '光復', '鳳林', '壽豐', '花蓮', '新城', '和平', '南澳', '蘇澳新', '羅東', '宜蘭', '礁溪', '頭城', '福隆', '瑞芳']);
 const EXPRESS2=new Set(['七堵', '南港', '松山', '台北', '板橋', '樹林', '桃園', '中壢', '新竹', '苗栗', '豐原', '台中', '彰化', '員林', '嘉義', '台南', '新左營', '高雄', '屏東', '潮州', '台東', '池上', '玉里', '瑞穗', '光復', '花蓮', '新城', '蘇澳新', '羅東', '宜蘭', '礁溪', '瑞芳']);
 const TRAIN={EMU900:{n:'區間車',m:'EMU900',vmax:130,acc:.95,brk:1.05,cars:10,len:200,dwell:25,snd:'900',liv:{nose:'900',stripes:[[.3,.36,'#f2a900'],[.36,.39,'#ff6a13']],nw:5,bi:1}},
-  EMU3000:{n:'自強號',m:'EMU3000',vmax:130,acc:.8,brk:1.1,cars:12,len:240,dwell:45,snd:'3000',liv:{nose:'3000',e3:1,body:'#f5f6f7',roof:'#eceeef',grey:'#707376',stripes:[[.143,.17,'#c8102e']],lenF:1.45,taper:.32,drop:.55,chin:.05,tip:.34}},
+  EMU3000:{n:'自強號',m:'EMU3000',vmax:130,acc:.8,brk:1.1,cars:12,len:240,dwell:45,snd:'3000',liv:{nose:'3000',e3:1,body:'#f5f6f7',roof:'#eceeef',grey:'#707376',stripes:[],lenF:1.45,taper:.32,drop:.55,chin:.05,tip:.34}},
   // 太魯閣號：白色車身、連續黑色窗帶、窗帶下方細橘線，子彈型車頭有黑色擋風玻璃與橘色弧線
   TEMU1000:{n:'太魯閣號',m:'TEMU1000',vmax:130,acc:.85,brk:1.1,cars:8,len:160,dwell:40,snd:'temu1000',ltd:1,liv:{nose:'taroko',band:[.47,.77],stripes:[[.415,.445,'#f08519']],nw:6,drop:.61,taper:.38,lenF:1.05}},
   // 普悠瑪號：白色車身、下半部紅色寬帶夾一條白細線、獨立車窗，車頭正面大片紅色、紅色頂蓋、黑色擋風玻璃
@@ -607,7 +636,7 @@ function e3Body(xa,xb,roundA,roundB,color){const L=Math.abs(xb-xa),d0=xb>xa?1:-1
   const{P,N,NI,NJ}=e3grid(secs),tris=[],Q=(i,j)=>({X:P[i][j][0],Y:P[i][j][1],Z:P[i][j][2],n:N[i][j]});
   for(let i=0;i<NI-1;i++)for(let j=0;j<NJ;j++){const j2=(j+1)%NJ;tris.push([Q(i,j),Q(i+1,j),Q(i+1,j2)],[Q(i,j),Q(i+1,j2),Q(i,j2)])}
   const cap=(i,sg)=>{const s=secs[i],c={X:s.x,Y:E3.YB+(s.top+s.bot)/2,Z:0,n:[sg,0,0]};for(let j=0;j<NJ;j++){const a=P[i][j],b=P[i][(j+1)%NJ];tris.push([c,{X:a[0],Y:a[1],Z:a[2],n:[sg,0,0]},{X:b[0],Y:b[1],Z:b[2],n:[sg,0,0]}])}};
-  if(roundA)cap(0,-d0);if(roundB)cap(NI-1,d0);return e3geo(tris,()=>color)}
+  if(roundA)cap(0,-d0);if(roundB)cap(NI-1,d0);return e3geo(tris,typeof color==='function'?t=>color({X:(t[0].X+t[1].X+t[2].X)/3,Y:(t[0].Y+t[1].Y+t[2].Y)/3,Z:(t[0].Z+t[1].Z+t[2].Z)/3,nx:(t[0].n[0]+t[1].n[0]+t[2].n[0])/3}):()=>color)}
 // 貼在車頭曲面上的圓燈：回傳位置與燈面朝向的旋轉角
 function e3lampAt(xRoot,dir,z,zl){const u=Math.max(0,Math.min(1,zl/E3.NOSE_L)),s=e3sec(u),s2=e3sec(Math.min(1,u+.01)),slope=(s2.top-s.top)/(.01*E3.NOSE_L),
   nx=dir*slope,ny=1,m=Math.hypot(nx,ny);return{x:xRoot+dir*(E3.NOSE_L-zl)+nx/m*.012,y:E3.YB+s.top+ny/m*.012,z,rz:-Math.atan2(nx/m,ny/m)}}
@@ -618,7 +647,9 @@ const CABWIN=[1,-1].map(m=>{const sh=new THREE.Shape(),pts=[[.75,.42],[-.55,.42]
 function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+(head?'h':tail?'t':'m')+'|'+(k%4);if(CARG.has(key))return CARG.get(key);
   const CL=TT.len/TT.cars,W=2.95,LV=TT.liv,e900=LV.nose==='900',loco=LV.loco&&(head||tail),L=[],p=Parts(),f=Parts(1),Z=W/2+.004,WIN='#0e141a',GR='#cfd3d6',BODY=LV.body||'#f5f6f7',ST=loco?LV.locoStripes:(LV.stripes||[]);
   if(LV.e3){// EMU3000：平滑圓肩車身，車頭端接上曲面車頭（含往側面延伸的面罩）
-    const xa=head?CL/2-.3-E3.CAB_BLACK:CL/2-.3,xb=tail?-CL/2+.3+E3.CAB_BLACK:-CL/2+.3;L.push(e3Body(xa,xb,!head,!tail,BODY))}
+    const xa=head?CL/2-.3-E3.CAB_BLACK:CL/2-.3,xb=tail?-CL/2+.3+E3.CAB_BLACK:-CL/2+.3;
+    // 照片：紅色帶在車身側面最上緣（車頂圓肩下半部）
+    L.push(e3Body(xa,xb,!head,!tail,c=>(c.Y>3.59&&c.Y<3.75&&Math.abs(c.Z)>.9&&Math.abs(c.nx)<.5)?'#b8121c':BODY))}
   else L.push(loftGeo([{x:-CL/2+.3,hw:W/2,yb:.95,yt:4.05,n:7},{x:CL/2-.3,hw:W/2,yb:.95,yt:4.05,n:7}],220,(x,y,z)=>{const u=(y-.95)/3.1,sd=Math.abs(z)>W*.4;if(u<.07)return'#2a2e33';if(u>.93)return LV.roof||'#e7eaec';return BODY}));
   p.box(CL-1.2,.42,W-.25,'#1b1d20',0,.78,0);for(let x=-CL/2+5;x<CL/2-5;x+=1.6)f.box(1.2,.5,W-.6,x%3.2<1.6?'#2a2d31':'#33373c',x,.52,0);
   const doors=loco?[]:[CL/2-2.65,-CL/2+2.65];
@@ -628,10 +659,13 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+(head?'h'
     if(loco){// 機車頭側面：散熱百葉窗、機械室小窗、司機員門
       const d=head?1:-1;for(let q=0;q<3;q++){const cx=-d*(q*3.6+1.2);f.box(2.8,1.25,.04,'#5d6268',cx,2.95,sz*(Z+.002));for(let yy=2.4;yy<3.55;yy+=.13)f.box(2.7,.035,.05,'#2e3236',cx,yy,sz*(Z+.006))}
       f.box(.75,2.1,.035,'#9aa0a6',d*(CL/2-1.9),2.15,sz*(Z+.003)).box(.5,.55,.04,WIN,d*(CL/2-1.9),2.85,sz*(Z+.007)).box(.9,.6,.04,WIN,d*(CL/2-.95),3.0,sz*(Z+.004))}
-    else if(LV.e3){// 一扇一扇的深色窗（白色窗柱）＋車端上方直條格柵
-      const w0=-CL/2+3.55+(tail?E3.CAB_BLACK:0),w1=CL/2-3.55-(head?E3.CAB_BLACK:0),WW=1.63,WG=.4,n=Math.floor((w1-w0+WG)/(WW+WG)),used=n*WW+(n-1)*WG,st=w0+(w1-w0-used)/2;
+    else if(LV.e3){// 照片：一扇一扇的深色窗（白色窗柱）；車門旁一扇小方窗，上方台鐵標誌；車端是素白，沒有格柵
+      const w0=-CL/2+4.55+(tail?E3.CAB_BLACK:0),w1=CL/2-4.55-(head?E3.CAB_BLACK:0),WW=1.63,WG=.4,n=Math.floor((w1-w0+WG)/(WW+WG)),used=n*WW+(n-1)*WG,st=w0+(w1-w0-used)/2;
       for(let q=0;q<n;q++)f.box(WW,1.1,.02,'#22262b',st+q*(WW+WG)+WW/2,2.55,sz*(Z-.002));
-      for(const ex of[CL/2-1.2,-CL/2+1.2]){if(head&&ex>0)continue;if(tail&&ex<0)continue;for(let q=0;q<7;q++)f.box(.085,1.31,.02,'#1c1f23',ex-.52+q*.173,2.82,sz*(Z-.002))}}
+      for(const dx of doors){const sg=Math.sign(dx),cx=dx-sg*1.05;if((head&&dx>0)||(tail&&dx<0))continue;
+        f.box(.56,.62,.02,'#2a2f35',cx,2.72,sz*(Z-.002));                       // 車門旁小方窗
+        f.box(.17,.17,.02,'#c8102e',cx-.14,3.27,sz*(Z-.002)).box(.3,.06,.02,'#5d6166',cx+.12,3.27,sz*(Z-.002)); // 台鐵公司標誌
+        f.box(.13,.2,.02,'#3a3e43',dx+sg*.92,3.2,sz*(Z-.002))}}                // 車號
     else if(LV.slit){const w0=-CL/2+3.7,w1=CL/2-3.7;for(let cx=w0+.34;cx<w1;cx+=.68)f.box(.27,1.05,.05,'#0b0e11',cx,2.86,sz*(Z+.002))}
     else{const w0=-CL/2+3.75,w1=CL/2-3.75,nw=LV.nw||6,pit=(w1-w0)/nw,wh=LV.winH||1.05,wy=LV.winY||2.78;for(let q=0;q<nw;q++){const cx=w0+pit*(q+.5);if(LV.swoosh&&((head&&cx>CL/2-4.2)||(tail&&cx<-CL/2+4.2)))continue;if(LV.frame)f.box(pit-.22,wh+.12,.045,LV.frame,cx,wy,sz*Z);f.box(pit-.36,wh,.05,LV.win||WIN,cx,wy,sz*(Z+.002));if(LV.seat)f.box(pit-.36,wh*.32,.052,LV.seat,cx,wy-wh*.34,sz*(Z+.0025))}}
     // 門口（門扇另外做成可動的零件）
@@ -971,7 +1005,30 @@ document.querySelectorAll('#turboSel .opt').forEach(b=>b.onclick=()=>{document.q
 document.querySelectorAll('#tsSel .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tsSel .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');TS=+b.dataset.s;$('bSpd').textContent=TS+'×'});
 $('selA').onchange=secInfo;$('selB').onchange=secInfo;
 function showStart(){$('ovStart').hidden=false;$('ovEnd').hidden=true}
-function start(){audioInit();secInfo();LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
+// ===== 遊玩人數（GitHub 網站上才統計；Claude 內嵌版不能連外部服務） =====
+const ONSITE=/github\.io$/.test(location.hostname),CNT='https://abacus.jasoncameron.dev',CNS='poying1chen-tra-drive';
+function plShow(){if(!ONSITE)return;const box=document.getElementById('plays');
+  Promise.all(['plays','players'].map(k=>fetch(CNT+'/get/'+CNS+'/'+k).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>null))).then(([a,b])=>{
+    if(a==null&&b==null)return;document.getElementById('plN').textContent=(a||0).toLocaleString('zh-TW');document.getElementById('plP').textContent=(b||0).toLocaleString('zh-TW');box.style.display='block'})}
+function plHit(k){return fetch(CNT+'/hit/'+CNS+'/'+k).catch(()=>{})}
+if(ONSITE){let first=false;try{first=!localStorage.getItem('tra_player');if(first)localStorage.setItem('tra_player','1')}catch(e){}
+  (first?plHit('players'):Promise.resolve()).then(plShow)}
+function countPlay(){if(!ONSITE)return;plHit('plays').then(plShow)}
+// ===== 意見箱：送到開發者信箱（經由 FormSubmit 轉寄） =====
+{const W=document.getElementById('fbWrap'),M=document.getElementById('fbMsg'),T=document.getElementById('fbText'),S=document.getElementById('fbSend');
+  const TO=['renchang.chen','gmail.com'].join('@');
+  const open=()=>{W.classList.add('on');M.textContent='';setTimeout(()=>T.focus(),50)},close=()=>W.classList.remove('on');
+  document.getElementById('fbBtn').onclick=open;document.getElementById('fbClose').onclick=close;
+  W.addEventListener('click',e=>{if(e.target===W)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('on'))close()},true);
+  W.addEventListener('keydown',e=>e.stopPropagation());
+  S.onclick=async()=>{const msg=T.value.trim();if(msg.length<2){M.textContent='請先寫下意見內容';return}
+    if(!ONSITE){M.textContent='這個版本無法連線送出，請到網站 poying1chen-web.github.io/tra-drive 的意見箱留言';return}
+    S.disabled=true;M.textContent='傳送中……';
+    try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'台鐵駕駛 意見箱',_template:'table',_captcha:'false',稱呼:document.getElementById('fbName').value.trim()||'（未填）',聯絡方式:document.getElementById('fbContact').value.trim()||'（未填）',意見:msg,網址:location.href})});
+      const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=='false'){M.textContent='已送出，謝謝您的意見！';T.value=''}else M.textContent='送出失敗，請稍後再試'+(j.message?'（'+j.message+'）':'')}
+    catch(e){M.textContent='送出失敗，請檢查網路後再試'}S.disabled=false}}
+function start(){countPlay();audioInit();secInfo();LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
   // 清除舊物件
   if(TRN)scene.remove(TRN);if(leader&&leader.G)scene.remove(leader.G);for(const o of oppo)scene.remove(o.G);oppo=[];for(const[k,g] of chunks){scene.remove(g)}chunks.clear();for(const[,L] of sigLamps)scene.remove(L);sigLamps.clear();
   LIMS=limSigns(T);for(const sg of SIG){sg.passed=sg.s<ST[A].s+1;sg.pos=null}
