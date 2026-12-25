@@ -60,6 +60,29 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:4px;border-
 .res div{padding:3px 0;border-bottom:1px solid #1f3552}
 .stars{font-size:30px;color:#ffcf4a;letter-spacing:4px}
 @media (max-width:700px){#spdc{width:150px;height:150px}.pnl{min-width:120px;font-size:12px}.pnl .v{font-size:18px}#mc{height:290px;width:84px}#btns{right:108px}.rb{width:70px;font-size:13px}#tl{min-width:0}#clk{font-size:20px}#mini{display:none}}
+@media (max-width:560px){
+#spdc{width:128px;height:128px}
+#pnls{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 146px);flex-direction:row!important;gap:6px!important}
+#pnls .pnl{flex:1 1 0;min-width:0;padding:6px 7px;border-radius:10px}
+#pnls .pnl .t{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pnls .pnl .v{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pnls .pnl .v small{font-size:10px!important}
+#sig .lamp{width:11px;height:11px;margin-right:3px;border-width:1px}
+#atp{font-size:10.5px;padding:2px 4px;margin-top:3px}
+#mc{width:76px;height:260px}
+#btns{right:max(98px,calc(env(safe-area-inset-right) + 98px));gap:6px}
+.rb{width:66px;padding:8px 0;font-size:12.5px}
+#mini{display:none!important}
+#msg{top:calc(max(10px,env(safe-area-inset-top)) + 232px)}
+}
+@media (max-height:500px) and (orientation:landscape){
+#spdc{width:118px;height:118px}
+#mini{display:none!important}
+#tl{padding:5px 10px}#clk{font-size:18px}
+#pnls{gap:5px!important}#pnls .pnl{min-width:118px;padding:4px 8px}#pnls .pnl .t{font-size:10px}#pnls .pnl .v{font-size:14px}#atp{font-size:10.5px;padding:2px 4px;margin-top:3px}
+#mc{width:72px;height:calc(100vh - 80px);max-height:280px}
+#btns{right:max(94px,calc(env(safe-area-inset-right) + 94px));gap:5px}.rb{width:64px;padding:6px 0;font-size:12px}
+}
 /* 意見箱（左上角）與遊玩人數（右上角） */
 #fbBtn{position:fixed;left:12px;top:max(10px,env(safe-area-inset-top));z-index:60;background:#c8102e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #anBtn{position:fixed;left:94px;top:max(10px,env(safe-area-inset-top));z-index:60;background:#1f5bb5;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -145,7 +168,7 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
 <div class="hud" id="tbw" style="position:fixed;left:50%;top:10px;transform:translateX(-50%);display:none;text-align:center;padding:8px 14px;font-size:15px;line-height:1.5;z-index:6"></div>
 <canvas id="mini" width="440" height="132"></canvas>
 <div class="hud" id="dash"><canvas id="spdc" width="400" height="400"></canvas>
-  <div style="display:flex;flex-direction:column;gap:8px">
+  <div id="pnls" style="display:flex;flex-direction:column;gap:8px">
     <div class="pnl" id="sig"><div class="t">前方號誌</div><div class="v" id="sigV">—</div></div>
     <div class="pnl"><div class="t">速限／ATP 允許速度</div><div class="v" id="limV">—</div><div id="atp">ATP 正常</div></div>
     <div class="pnl"><div class="t">停車位置</div><div class="v" id="stopV">—</div></div>
