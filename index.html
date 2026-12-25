@@ -1011,7 +1011,7 @@ if(ONSITE){let first=false;try{first=!localStorage.getItem('tra_player');if(firs
 function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());try{plHit('type-'+T.m)}catch(e){}}
 // ===== 意見箱：送到開發者信箱（經由 FormSubmit 轉寄） =====
 {const W=document.getElementById('fbWrap'),M=document.getElementById('fbMsg'),T=document.getElementById('fbText'),S=document.getElementById('fbSend');
-  const TO=['poying1.chen','gmail.com'].join('@');
+  const W3K='d7d22e88-f3a9-482f-a12e-46c9ceefff84';
   const open=()=>{W.classList.add('on');M.textContent='';setTimeout(()=>T.focus(),50)},close=()=>W.classList.remove('on');
   document.getElementById('fbBtn').onclick=open;document.getElementById('fbClose').onclick=close;
   W.addEventListener('click',e=>{if(e.target===W)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&W.classList.contains('on'))close()},true);
@@ -1019,9 +1019,9 @@ function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());tr
   S.onclick=async()=>{const msg=T.value.trim();if(msg.length<2){M.textContent='請先寫下意見內容';return}
     if(!ONSITE){M.textContent='這個版本無法連線送出，請到網站 poying1chen-web.github.io/tra-drive 的意見箱留言';return}
     S.disabled=true;M.textContent='傳送中……';
-    try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'台鐵駕駛 意見箱',_template:'table',_captcha:'false',稱呼:document.getElementById('fbName').value.trim()||'（未填）',聯絡方式:document.getElementById('fbContact').value.trim()||'（未填）',意見:msg,網址:location.href})});
-      const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=='false'){M.textContent='已送出，謝謝您的意見！';T.value=''}else M.textContent='送出失敗，請稍後再試'+(j.message?'（'+j.message+'）':'')}
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:W3K,subject:'台鐵駕駛 意見箱',from_name:'台鐵駕駛 網站',botcheck:'',稱呼:document.getElementById('fbName').value.trim()||'（未填）',聯絡方式:document.getElementById('fbContact').value.trim()||'（未填）',意見:msg,網址:location.href})});
+      const j=await r.json().catch(()=>({}));if(r.ok&&j.success){M.textContent='已送出，謝謝您的意見！';T.value=''}else M.textContent='送出失敗，請稍後再試'}
     catch(e){M.textContent='送出失敗，請檢查網路後再試'}S.disabled=false}}
 function start(){countPlay();audioInit();secInfo();LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
   // 清除舊物件
