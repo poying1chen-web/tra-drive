@@ -75,6 +75,27 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:4px;border-
 #anBox .an-d{font-size:13px;color:#a9bbcf;line-height:1.6}
 #anBox .an-row{display:flex;justify-content:flex-end;margin-top:14px}
 #anBox button{background:#2c3a48;color:#fff;border:0;border-radius:8px;padding:9px 18px;font:600 14px inherit;cursor:pointer}
+#anBox .an-item+.an-item{margin-top:10px}
+#anBox .an-ny{border-left-color:#e8436b;background:linear-gradient(135deg,#2a1530,#16263b)}
+#anBox .an-ny ul{margin:6px 0 10px;padding-left:18px;font-size:13px;color:#d6c6e0;line-height:1.7}
+#anBox .an-play{background:#e8436b!important;margin-top:2px}
+#nyOv{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;align-items:center;justify-content:center;flex-direction:column;font-family:inherit;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#nyOv.on{display:flex}
+#nyOv .ny-cd{font-size:min(34vw,260px);font-weight:900;line-height:1;opacity:0;transform:scale(.6)}
+#nyOv .ny-cd.pop{animation:nyPop .9s ease-out forwards}
+@keyframes nyPop{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+#nyOv .ny-hny{display:none;text-align:center}
+#nyOv .ny-hny.on{display:block;animation:nyIn 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+#nyOv .ny-y{font-size:min(26vw,220px);font-weight:900;line-height:1;background:linear-gradient(90deg,#ffd34d,#ff6b8a,#7ec8ff,#ffd34d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nyGrad 3s linear infinite}
+#nyOv .ny-t{font-size:min(9vw,64px);font-weight:800;margin-top:8px;letter-spacing:.08em}
+#nyOv .ny-s{font-size:min(4.4vw,24px);margin-top:10px;opacity:.9}
+@keyframes nyIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes nyGrad{to{background-position:300% 0}}
+#nyOv .ny-cap{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:18px;font-weight:700;opacity:.95}
+body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibility:hidden!important}
+#nySkip{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:91;display:none;background:rgba(10,18,32,.8);color:#fff;border:1px solid #4a6386;border-radius:10px;padding:9px 16px;font:600 14px inherit;cursor:pointer}
+#nySkip.on{display:block}
+#nyFade{position:fixed;inset:0;z-index:89;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
 #mtBar{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:65;background:#f0b429;color:#1a1300;font:700 14px/1.3 inherit;padding:8px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.4);display:none;max-width:calc(100% - 220px);text-align:center}
 #mtBar.on{display:block}
 #fbBtn:focus-visible{outline:3px solid #ffcf4a;outline-offset:2px}
@@ -95,10 +116,14 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:4px;border-
 <body>
 <canvas id="gl"></canvas>
 
+<div id="nyFade"></div><div id="nyOv" aria-live="polite"><div class="ny-cap">台北 101 跨年煙火</div><div class="ny-cd" id="nyCd"></div><div class="ny-hny" id="nyHny"><div class="ny-y">2027</div><div class="ny-t">新年快樂</div><div class="ny-s">台鐵駕駛 祝您一路平安</div></div></div><button id="nySkip" type="button">跳過動畫</button>
 <button id="anBtn" type="button" aria-haspopup="dialog">公告</button>
 <div id="mtBar" role="status">系統維護中（每週五 21:00–22:00），遊戲可能暫時不穩定或無法更新</div>
 <div id="anWrap" role="dialog" aria-modal="true" aria-labelledby="anTitle"><div id="anBox">
   <h3 id="anTitle">公告</h3>
+  <div class="an-item an-ny"><div class="an-t">🎆 跨年活動更新（12/20 – 1/3）</div>
+  <ul><li>新增台北 101，位置與高度依實際比例</li><li>列車開到台北附近時天空轉為夜晚，台北 101 點燈並施放跨年煙火</li><li>新增跨年特別動畫：環繞台北 101 的倒數與煙火秀</li></ul>
+  <button id="nyPlay" class="an-play" type="button">▶ 觀看跨年動畫</button></div>
   <div class="an-item"><div class="an-t">🔧 定期系統維護</div><div class="an-time">每週五 21:00 – 22:00</div>
   <div class="an-d">台灣時間。維護期間會進行遊戲更新與系統調整，遊戲可能暫時無法正常遊玩，或畫面需要重新整理才會看到新版本。造成不便，敬請見諒。</div></div>
   <div class="an-row"><button id="anClose" type="button">知道了</button></div>
@@ -966,7 +991,7 @@ function hud(){approachTick();depotTick();overtakeTick();{const el=$('tbw');if(T
     $('stopV').textContent=Math.abs(d)<400?(d>=0?'還有 '+d.toFixed(1)+' m':'超過 '+(-d).toFixed(1)+' m'):'—'}
   const ns=nextSig();if(ns){const c=ns.asp==='G'?'#2bff7a':ns.asp==='Y'?'#ffc21a':'#ff2a2a';$('sigV').innerHTML=`<span class="lamp" style="background:${c}"></span>${ns.asp==='G'?'進行':ns.asp==='Y'?'注意':'停止'} <small style="font-size:13px">${Math.round(ns.s-tr.s)} m</small>`}
   const lim=limAt(tr.s,T);$('limV').textContent=`${lim}／${Math.round(tr.allow||lim)}`;drawSpeed(lim,tr.allow||lim);drawMiniLine()}
-function render(){if(!TRN){renderer.render(scene,camera);return}const q=at(tr.s);updChunks(tr.s);updSigLamps(tr.s);poseTrain(TRN,tr.s,latAt,1);if(tr.derail){const D=tr.derail;TRN.userData.cars.forEach((c,k)=>{const e0=Math.max(0,Math.min(1,(D.t-k*.09)/1.2)),e=e0*e0*(3-2*e0),h=-c.rotation.y,nx=-Math.sin(h),nz=Math.cos(h),sl=D.side*e*(2.4+(k%3)*.7);c.rotation.order='YXZ';c.rotation.y+=D.side*.3*Math.sin(k*1.9+1)*e;c.rotation.x=D.side*e*1.52;c.position.x+=nx*sl;c.position.z+=nz*sl;c.position.y+=Math.sin(e*Math.PI)*.9})}else TRN.userData.cars.forEach(c=>{c.rotation.x=0});{const d=tr.dA||0,pop=Math.min(1,d*5),sl=Math.max(0,(d-.18)/.82),e=sl*sl*(3-2*sl);const dside=tr.dside||-1;for(const L of TRN.userData.leaves||[]){const op=L.sz===dside?1:0;L.m.position.x=L.x0+L.sd*L.amt*e*op;L.m.position.z=L.sz*(1.479+.012+(L.plug?.07*pop*op:0))}}if(leader&&!leader.gone)poseTrain(leader.G,leader.s,0,1);
+function render(){if(!TRN){NY.tick();renderer.render(scene,camera);return}const q=at(tr.s);updChunks(tr.s);updSigLamps(tr.s);poseTrain(TRN,tr.s,latAt,1);if(tr.derail){const D=tr.derail;TRN.userData.cars.forEach((c,k)=>{const e0=Math.max(0,Math.min(1,(D.t-k*.09)/1.2)),e=e0*e0*(3-2*e0),h=-c.rotation.y,nx=-Math.sin(h),nz=Math.cos(h),sl=D.side*e*(2.4+(k%3)*.7);c.rotation.order='YXZ';c.rotation.y+=D.side*.3*Math.sin(k*1.9+1)*e;c.rotation.x=D.side*e*1.52;c.position.x+=nx*sl;c.position.z+=nz*sl;c.position.y+=Math.sin(e*Math.PI)*.9})}else TRN.userData.cars.forEach(c=>{c.rotation.x=0});{const d=tr.dA||0,pop=Math.min(1,d*5),sl=Math.max(0,(d-.18)/.82),e=sl*sl*(3-2*sl);const dside=tr.dside||-1;for(const L of TRN.userData.leaves||[]){const op=L.sz===dside?1:0;L.m.position.x=L.x0+L.sd*L.amt*e*op;L.m.position.z=L.sz*(1.479+.012+(L.plug?.07*pop*op:0))}}if(leader&&!leader.gone)poseTrain(leader.G,leader.s,0,1);
   const ug=ugAt(tr.s);scene.background.set(ug?'#141414':'#9cc3e3');scene.fog.color.copy(scene.background);scene.fog.near=ug?60:900;scene.fog.far=ug?420:5200;hemi.intensity=ug?.25:.75;sun.intensity=ug?0:1.15;ugLight.intensity=ug?.55:0;
   sun.position.set(q.x+300,500,q.z+200);sun.target.position.set(q.x,0,q.z);GROUND.position.x=Math.round(q.x/30)*30;GROUND.position.z=Math.round(q.z/30)*30;GROUND.material.map.offset.set(GROUND.position.x/30,-GROUND.position.z/30);GROUND.visible=!ug;
   const t=performance.now()/1000,sway=Math.sin(t*1.7)*.012*Math.min(1,tr.v/20),bump=(Math.sin(tr.s*.9)*.5+Math.sin(tr.s*2.3)*.5)*.006*Math.min(1,tr.v/15);
@@ -985,6 +1010,7 @@ function render(){if(!TRN){renderer.render(scene,camera);return}const q=at(tr.s)
    if(view!==1)camera.translateZ(Math.max(0,tr.aS)*(T.turbo?2.2:1.2));
    const sh=sp*sp*(view===1?.05:.12);if(sh>.002){camera.position.x+=(Math.random()-.5)*sh;camera.position.y+=(Math.random()-.5)*sh;camera.rotation.z+=(Math.random()-.5)*sh*.03}
    ZB.k=T.turbo?Math.max(0,(kmh-120)/880)*.075:Math.max(0,(kmh-80)/50)*.014}
+  NY.tick();if(NY.on)ZB.k=0;
   hud();audioTick();zbRender()}
 // 速度感：畫面四周往中心方向的放射狀動態模糊，中間保持清楚（不畫白色線條）
 const ZB={k:0,rt:null,sc:new THREE.Scene(),cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1)};
@@ -1050,11 +1076,72 @@ function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());tr
     catch(e){M.textContent='送出失敗，請檢查網路後再試'}S.disabled=false}}
 
 {// 公告與每週五 21–22 點維護提示（以台灣時間判斷）
-  const W=$('anWrap'),B=$('anBtn'),K='tra_notice_mt1';try{if(!localStorage.getItem(K))B.classList.add('new')}catch(e){}
+  const W=$('anWrap'),B=$('anBtn'),K='tra_notice_ny27';try{if(!localStorage.getItem(K))B.classList.add('new')}catch(e){}
   const open=()=>{W.classList.add('on');B.classList.remove('new');try{localStorage.setItem(K,'1')}catch(e){}setTimeout(()=>$('anClose').focus(),50)},close=()=>W.classList.remove('on');
   B.onclick=open;$('anClose').onclick=close;W.addEventListener('click',e=>{if(e.target===W)close()});W.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});
   const inMt=()=>{try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date());const wd=f.find(x=>x.type==='weekday').value,h=+f.find(x=>x.type==='hour').value%24;return wd==='Fri'&&h===21}catch(e){return false}};
   const tick=()=>$('mtBar').classList.toggle('on',inMt());tick();setInterval(tick,30000)}
+
+// ===== 跨年活動：台北 101、夜景、煙火、特別動畫 =====
+const NY=(()=>{
+  const tpe=()=>{try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'}).formatToParts(new Date());return[+f.find(x=>x.type==='month').value,+f.find(x=>x.type==='day').value]}catch(e){return[0,0]}};
+  const [mo,da]=tpe(),EVENT=/[?&]ny=1/.test(location.search)||(mo===12&&da>=20)||(mo===1&&da<=3);
+  const [X,Z]=proj(25.03397,121.56447),G=new THREE.Group();G.position.set(X,0,Z);scene.add(G);
+  const glass=new THREE.MeshStandardMaterial({color:'#4d8584',roughness:.25,metalness:.55,emissive:new THREE.Color('#9fffd0'),emissiveIntensity:0});
+  const lite=new THREE.MeshBasicMaterial({color:'#b6ffcf'}),gold=new THREE.MeshBasicMaterial({color:'#ffd56a'});
+  const fr=(rb,rt,h,y,m)=>{const g=new THREE.CylinderGeometry(rt,rb,h,4,1);g.rotateY(Math.PI/4);const me=new THREE.Mesh(g,m||glass);me.position.y=y+h/2;G.add(me);return me};
+  fr(52,36,98,0);// 底座塔身（收分）
+  const bands=[];
+  for(let i=0;i<8;i++){const y=98+i*33;fr(31,39,33,y);const b=fr(39.6,39.6,1.6,y+31.6,lite);bands.push(b)}
+  fr(30,26,16,362);fr(22,18,22,378);fr(15,12,20,400);fr(9,8,28,420);
+  const sp=new THREE.Mesh(new THREE.CylinderGeometry(1.2,3,60,8),new THREE.MeshStandardMaterial({color:'#c9d3d6',metalness:.8,roughness:.3}));sp.position.y=478;G.add(sp);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(2.6,8,6),new THREE.MeshBasicMaterial({color:'#ff4040'}));tip.position.y=509;G.add(tip);
+  const ruyi=[];for(let i=0;i<8;i++){const g=new THREE.BoxGeometry(4,7,1);for(const a of[0,1,2,3]){const m=new THREE.Mesh(g,gold);const r=38.5,ang=a*Math.PI/2;m.position.set(Math.cos(ang)*r*.72,98+i*33+18,Math.sin(ang)*r*.72);m.rotation.y=-ang+Math.PI/2;G.add(m);ruyi.push(m)}}
+  // 周圍信義區天際線
+  const city=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:'#8f989f',roughness:.8,emissive:new THREE.Color('#ffd79a'),emissiveIntensity:0}),90);
+  {const m=new THREE.Matrix4();let k=0,seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;while(k<90){const r=160+rnd()*1050,a=rnd()*Math.PI*2,w=22+rnd()*30,h=25+rnd()*rnd()*170;m.compose(new THREE.Vector3(Math.cos(a)*r,h/2,Math.sin(a)*r),new THREE.Quaternion(),new THREE.Vector3(w,h,w*(.7+rnd()*.6)));city.setMatrixAt(k++,m)}}
+  G.add(city);
+  G.visible=EVENT;
+  // 煙火
+  const COLS=['#ff4d6d','#ffd34d','#7ec8ff','#9cff7a','#ff9cf0','#ffffff','#ffa23d','#b18cff'];
+  const pool=[];const N=150;const DOT=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+  for(let i=0;i<34;i++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));const m=new THREE.PointsMaterial({size:9,map:DOT,color:'#fff',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});const pt=new THREE.Points(g,m);pt.frustumCulled=false;pt.visible=false;scene.add(pt);pool.push({pt,v:new Float32Array(N*3),life:0,max:1,n:N,kind:0})}
+  const fire=(x,y,z,big,col)=>{const b=pool.find(p=>p.life<=0);if(!b)return;const n=b.n,P=b.pt.geometry.attributes.position.array,sp=(big?70:38)*(.8+Math.random()*.4);
+    for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u),k=sp*(.85+Math.random()*.15);P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;b.v[i*3]=r*Math.cos(a)*k;b.v[i*3+1]=u*k;b.v[i*3+2]=r*Math.sin(a)*k}
+    b.pt.geometry.attributes.position.needsUpdate=true;b.pt.material.color.set(col||COLS[Math.random()*COLS.length|0]);b.pt.material.size=big?16:10;b.life=b.max=big?2.6:1.8;b.pt.visible=true;boom(x,y,z,big)};
+  const rockets=[];const launch=(big)=>{const a=Math.random()*Math.PI*2,r=big?60+Math.random()*420:42;const h=big?380+Math.random()*320:110+Math.random()*330;rockets.push({x:X+Math.cos(a)*r,z:Z+Math.sin(a)*r,y:big?20:h-30,ty:h,big,t:0})};
+  let lastBoom=0;
+  function boom(x,y,z,big){if(!ac||!EVENT)return;const d=camera.position.distanceTo(new THREE.Vector3(x,y,z));if(d>9000)return;const now=ac.currentTime;if(now-lastBoom<.08)return;lastBoom=now;
+    const g0=(big?.5:.25)*Math.min(1,600/Math.max(200,d)),t=now+Math.min(2.5,d/343);const len=ac.sampleRate*.9|0,bf=ac.createBuffer(1,len,ac.sampleRate),dd=bf.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*(big?.22:.12)));
+    const src=ac.createBufferSource();src.buffer=bf;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=d<1500?900:420;const g=ac.createGain();g.gain.value=g0;src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t)}
+  // 夜景
+  const ENV0={e:null};const DAY=new THREE.Color(),NIGHT=new THREE.Color('#0a1230');let night=0,acc=0,acc2=0,last=performance.now(),tipT=0;
+  const C={on:false,t:0,run:false,cam:null};
+  const cd=$('nyCd'),hny=$('nyHny'),ov=$('nyOv'),skip=$('nySkip'),fade=$('nyFade');let shown=-1;
+  function play(){if(C.on)return;audioInit();C.on=true;C.t=0;shown=-1;C.run=running;running=false;C.cam=[camera.position.clone(),camera.quaternion.clone(),camera.fov];
+    ov.classList.add('on');skip.classList.add('on');document.body.classList.add('nycine');hny.classList.remove('on');cd.textContent='';G.visible=true;fade.style.opacity=1;setTimeout(()=>fade.style.opacity=0,350);try{$('anWrap').classList.remove('on')}catch(e){}}
+  function stop(){if(!C.on)return;fade.style.opacity=1;setTimeout(()=>{C.on=false;document.body.classList.remove('nycine');ov.classList.remove('on');skip.classList.remove('on');hny.classList.remove('on');G.visible=EVENT;camera.position.copy(C.cam[0]);camera.quaternion.copy(C.cam[1]);camera.fov=C.cam[2];camera.updateProjectionMatrix();running=C.run;fade.style.opacity=0},600)}
+  skip.onclick=stop;
+  function tick(){const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!EVENT&&!C.on){return}
+    const ug=typeof tr!=='undefined'&&TRN?ugAt(tr.s):false;
+    const dc=Math.hypot(camera.position.x-X,camera.position.z-Z);
+    const want=(C.on||(!ug&&dc<18000))?1:0;night+=(want-night)*Math.min(1,dt*(C.on?3:.6));
+    if(C.on){C.t+=dt;const T=C.t,a=.3+T*.16,r=1150-T*22,h=230+Math.sin(T*.35)*90;camera.position.set(X+Math.cos(a)*r,h,Z+Math.sin(a)*r);camera.fov=55;camera.updateProjectionMatrix();camera.lookAt(X,T<11?290:330,Z);
+      if(typeof CAB!=='undefined')CAB.visible=false;GROUND.visible=true;GROUND.position.set(Math.round(X/30)*30,GROUND.position.y,Math.round(Z/30)*30);GROUND.material.map.offset.set(GROUND.position.x/30,-GROUND.position.z/30);sun.intensity=0;
+      const k=Math.floor(T-1);if(T>=1&&T<11&&k!==shown){shown=k;cd.textContent=10-k;cd.classList.remove('pop');void cd.offsetWidth;cd.classList.add('pop')}
+      if(T>=11&&!hny.classList.contains('on')){hny.classList.add('on');cd.textContent='';for(let i=0;i<10;i++)setTimeout(()=>launch(true),i*60);for(let i=0;i<8;i++)fire(X,120+i*33,Z,false)}
+      if(T>21)stop()}
+    if(!TRN){scene.background.set('#9cc3e3');hemi.intensity=.75;sun.intensity=1.15}if(scene.environment)ENV0.e=scene.environment;scene.environment=night>.35?null:ENV0.e;if(night>.002){DAY.copy(scene.background);scene.background.lerpColors(DAY,NIGHT,night);scene.fog.color.copy(scene.background);hemi.intensity*=1-.78*night;sun.intensity*=1-.9*night}renderer.toneMappingExposure=1.05*(1-.42*night);
+    glass.emissiveIntensity=.08+.12*night;city.material.emissiveIntensity=.35*night;const tw=.6+.4*Math.sin(now/180);lite.color.setRGB(.55+.3*tw*night,1,.75);tip.visible=Math.sin(now/400)>-.3;
+    // 煙火節奏：靠近台北或動畫中才放
+    if(dc<20000||C.on){const fin=C.on&&C.t>11;acc+=dt;acc2+=dt;const iv=C.on?(fin?.12:.32):(night>.5?.55:1.4);if(acc>iv){acc=0;launch(true)}if(acc2>(C.on?.5:1.6)){acc2=0;const lv=Math.random()*8|0;fire(X+(Math.random()-.5)*30,98+lv*33+16,Z+(Math.random()-.5)*30,false)}}
+    for(let i=rockets.length-1;i>=0;i--){const R=rockets[i];R.t+=dt;R.y+=(R.big?260:120)*dt;if(R.y>=R.ty){fire(R.x,R.y,R.z,R.big);rockets.splice(i,1)}}
+    for(const b of pool){if(b.life<=0)continue;b.life-=dt;const P=b.pt.geometry.attributes.position.array,dr=Math.pow(.35,dt);for(let i=0;i<b.n;i++){b.v[i*3]*=dr;b.v[i*3+1]=b.v[i*3+1]*dr-9.8*dt*1.6;b.v[i*3+2]*=dr;P[i*3]+=b.v[i*3]*dt;P[i*3+1]+=b.v[i*3+1]*dt;P[i*3+2]+=b.v[i*3+2]*dt}
+      b.pt.geometry.attributes.position.needsUpdate=true;const f=b.life/b.max;b.pt.material.opacity=Math.min(1,f*1.8)*(.75+.25*Math.random());if(b.life<=0)b.pt.visible=false}
+    if(!C.on&&TRN&&dc<6000&&now-tipT>90000&&running){tipT=now;toast('🎆 台北 101 跨年煙火','2027 新年快樂！')}}
+  return{EVENT,tick,play,get on(){return C.on}}})();
+{const b=document.getElementById('nyPlay');if(b)b.onclick=()=>NY.play();
+  try{if(NY.EVENT&&!localStorage.getItem('tra_ny27_auto')){localStorage.setItem('tra_ny27_auto','1');setTimeout(()=>{if(!NY.on)$('anBtn').click()},1500)}}catch(e){}}
 function start(){countPlay();audioInit();secInfo();E3BAND=['#b8121c','#1d8a3e','#1f5bb5'][(parseInt(String(typeof TRNO!=='undefined'&&TRNO||'').replace(/\D/g,''))||0)%3];LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
   // 清除舊物件
   if(TRN)scene.remove(TRN);if(leader&&leader.G)scene.remove(leader.G);for(const o of oppo)scene.remove(o.G);oppo=[];for(const[k,g] of chunks){scene.remove(g)}chunks.clear();for(const[,L] of sigLamps)scene.remove(L);sigLamps.clear();
