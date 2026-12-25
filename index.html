@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-25d -->
+<!-- premt build 2026-12-25d -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1278,6 +1278,11 @@ if(window.__MODELVIEW){document.querySelectorAll('.ov,#ovStart,#ovEnd,#hud,.hud'
   window.__mv={setV,V};
   (function mv(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=48;camera.updateProjectionMatrix();camera.position.copy(pos);camera.lookAt(tgt);renderer.render(MS,camera);requestAnimationFrame(mv)})()}
 })();
+</script>
+<script>/* 維護前 5 分鐘提醒：每週五 20:55–21:00（台灣時間）顯示倒數 */
+(()=>{const b=document.createElement('div');b.id='preMt';b.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99998;background:#f0b429;color:#14202d;font:700 16px/1.45 system-ui,sans-serif;padding:10px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none;text-align:center;max-width:92vw';document.body.appendChild(b);
+const tick=()=>{const n=new Date(Date.now()+(480+new Date().getTimezoneOffset())*60000),d=n.getDay(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+if(d===5&&h===20&&m>=55){const L=(59-m)*60+(59-s)+1;b.textContent='⚠ 系統將於 '+Math.floor(L/60)+' 分 '+String(L%60).padStart(2,'0')+' 秒後進入維護（21:00–22:00），請儘快完成行程';b.style.display='block'}else b.style.display='none'};tick();setInterval(tick,1000)})();
 </script>
 </body>
 </html>
