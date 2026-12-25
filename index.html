@@ -641,12 +641,13 @@ const CARG=new Map();
 // 依照片還原：白色車身、一片片獨立的深色側窗、車廂兩端黑色格柵、每側兩扇車門、黑色裙板、轉向架、車頂設備與集電弓、車廂間黑色貫通道
 // 駕駛室側窗外形（前緣斜、四角圓）
 const CABWIN=[1,-1].map(m=>{const sh=new THREE.Shape(),pts=[[.75,.42],[-.55,.42],[-.72,.25],[-.72,-.3],[-.55,-.38],[.05,-.38],[.7,.25]].map(([x,y])=>[x*m,y]);sh.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);return new THREE.ShapeGeometry(sh,4)});
-function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+(head?'h':tail?'t':'m')+'|'+(k%4);if(CARG.has(key))return CARG.get(key);
+let E3BAND='#b8121c';
+function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+E3BAND+'|'+(head?'h':tail?'t':'m')+'|'+(k%4);if(CARG.has(key))return CARG.get(key);
   const CL=TT.len/TT.cars,W=2.95,LV=TT.liv,e900=LV.nose==='900',loco=LV.loco&&(head||tail),L=[],p=Parts(),f=Parts(1),Z=W/2+.004,WIN='#0e141a',GR='#cfd3d6',BODY=LV.body||'#f5f6f7',ST=loco?LV.locoStripes:(LV.stripes||[]);
   if(LV.e3){// EMU3000：平滑圓肩車身，車頭端接上曲面車頭（含往側面延伸的面罩）
     const xa=head?CL/2-.3-E3.CAB_BLACK:CL/2-.3,xb=tail?-CL/2+.3+E3.CAB_BLACK:-CL/2+.3;
     // 照片：紅色帶在車身側面最上緣（車頂圓肩下半部）
-    L.push(e3Body(xa,xb,!head,!tail,c=>(c.Y>3.59&&c.Y<3.75&&Math.abs(c.Z)>.9&&Math.abs(c.nx)<.5)?'#b8121c':BODY))}
+    L.push(e3Body(xa,xb,!head,!tail,c=>(c.Y>3.59&&c.Y<3.75&&Math.abs(c.Z)>.9&&Math.abs(c.nx)<.5)?E3BAND:BODY))}
   else L.push(loftGeo([{x:-CL/2+.3,hw:W/2,yb:.95,yt:4.05,n:7},{x:CL/2-.3,hw:W/2,yb:.95,yt:4.05,n:7}],220,(x,y,z)=>{const u=(y-.95)/3.1,sd=Math.abs(z)>W*.4;if(u<.07)return'#2a2e33';if(u>.93)return LV.roof||'#e7eaec';return BODY}));
   p.box(CL-1.2,.42,W-.25,'#1b1d20',0,.78,0);for(let x=-CL/2+5;x<CL/2-5;x+=1.6)f.box(1.2,.5,W-.6,x%3.2<1.6?'#2a2d31':'#33373c',x,.52,0);
   const doors=loco?[]:[CL/2-2.65,-CL/2+2.65];
@@ -680,7 +681,7 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+(head?'h'
   if(LV.slit&&k%4===1){const px=0;p.box(1.6,.14,1.2,'#5b6066',px,4.12,0);for(const sz of[-1,1])p.g(cyl(.07,.09,.28,8),'#d9c7a0',px+(sz*.6),4.05,0);
     for(const sz of[-.22,.22])p.box(1.45,.07,.07,'#2a2d31',px,4.55,sz,0,0,.55);p.box(1.17,.06,.06,'#2a2d31',px+.11,5.21,0,0,0,-.51);
     p.box(.12,.07,1.95,'#15181b',px-.4,5.52,0).box(.1,.07,.35,'#15181b',px-.4,5.45,1.1,.5,0,0).box(.1,.07,.35,'#15181b',px-.4,5.45,-1.1,-.5,0,0)}
-  else if(LV.loco?loco:k%4===1){p.box(2.2,.16,1.6,'#5b6066',pantoX,loco?4.48:4.15,0);const py=loco?4.85:4.55,pt=loco?5.3:5.0;for(const sz of[-1,1])p.box(1.5,.07,.07,'#3c4045',pantoX-.4,py,sz*.45,0,0,.62).box(1.5,.07,.07,'#3c4045',pantoX+.4,py,sz*.45,0,0,-.62);p.box(.12,.08,1.9,'#2a2d31',pantoX,pt,0);for(const sz of[-1,1])p.g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX-.9,4.2,sz*.6).g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX+.9,4.2,sz*.6)}
+  else if(LV.loco?loco:k%4===1){p.box(2.2,.16,1.6,'#5b6066',pantoX,loco?4.48:4.15,0);const y0=(loco?4.48:4.15)+.1,pt=loco?5.3:5.0,arm=(x1,y1,x2,y2,z,t)=>{const dx=x2-x1,dy=y2-y1;p.box(Math.hypot(dx,dy),t,t,'#3c4045',(x1+x2)/2,(y1+y2)/2,z,0,0,Math.atan2(dy,dx))};const kx=pantoX+.75,ky=y0+.42,hx=pantoX-.15;for(const sz of[-1,1])arm(pantoX-.75,y0,kx,ky,sz*.22,.07);arm(kx,ky,hx,pt-.05,0,.06);arm(pantoX-.55,y0,kx-.15,ky-.06,0,.035);p.box(.14,.06,.5,'#2a2d31',hx,pt-.04,0);p.box(.1,.08,1.7,'#2a2d31',hx,pt,0);for(const sz of[-1,1])p.box(.08,.06,.3,'#2a2d31',hx,pt-.06,sz*.97,.5*sz,0,0);for(const sz of[-1,1])p.g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX-.9,4.2,sz*.6).g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX+.9,4.2,sz*.6)}
   if(!head)p.box(.5,2.7,2.2,'#141619',CL/2-.05,2.45,0);if(!tail)p.box(.5,2.7,2.2,'#141619',-CL/2+.05,2.45,0);
   if(head||tail){const dir=head?1:-1,x0=dir*(CL/2-.3),N=LV.nose;L.push(LV.e3?e3Nose(x0,dir):e900?nose900(W/2,.95,4.05,x0,dir,LV):noseLoft(W/2,.95,4.05,x0,dir,LV));
     const lamp=(v,z,c,w=.34,hh=.12)=>{const a=noseAt(LV,.95,4.05,x0,dir,v);if(Math.abs(z)>a.hw-.12)z=Math.sign(z)*(a.hw-.12);p.box(.16,hh,w,c,a.x-dir*.02,a.y,z,0,0,dir*.9)};
@@ -1023,7 +1024,7 @@ function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());tr
       body:JSON.stringify({access_key:W3K,subject:'台鐵駕駛 意見箱',from_name:'台鐵駕駛 網站',botcheck:'',稱呼:document.getElementById('fbName').value.trim()||'（未填）',聯絡方式:document.getElementById('fbContact').value.trim()||'（未填）',意見:msg,網址:location.href})});
       const j=await r.json().catch(()=>({}));if(r.ok&&j.success){M.textContent='已送出，謝謝您的意見！';T.value=''}else M.textContent='送出失敗，請稍後再試'}
     catch(e){M.textContent='送出失敗，請檢查網路後再試'}S.disabled=false}}
-function start(){countPlay();audioInit();secInfo();LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
+function start(){countPlay();audioInit();secInfo();E3BAND=(parseInt(String(typeof TRNO!=='undefined'&&TRNO||'').replace(/\D/g,''))||1)%2?'#b8121c':'#1d8a3e';LANEX=[];LBASE=0;tr.lane=0;if(leader&&leader.G)scene.remove(leader.G);leader=null;tr.derail=null;CP=0;CURV.forEach(c=>c.rolled=false);FALL.forEach(f=>{f.t=-1;f.m.rotation.x=0});$('ovStart').hidden=true;$('ovEnd').hidden=true;
   // 清除舊物件
   if(TRN)scene.remove(TRN);if(leader&&leader.G)scene.remove(leader.G);for(const o of oppo)scene.remove(o.G);oppo=[];for(const[k,g] of chunks){scene.remove(g)}chunks.clear();for(const[,L] of sigLamps)scene.remove(L);sigLamps.clear();
   LIMS=limSigns(T);for(const sg of SIG){sg.passed=sg.s<ST[A].s+1;sg.pos=null}
