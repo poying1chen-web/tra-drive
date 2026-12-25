@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-25b -->
+<!-- build 2026-12-25c -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -606,7 +606,8 @@ const STOPTEX=textTex([{t:'停',s:120,c:'#111',y:70},{t:'12',s:60,c:'#c00',y:170
 const LTX=new Map();function limTex(v){if(LTX.has(v))return LTX.get(v);const t=textTex([{t:String(v),s:110,c:'#111'}],{w:200,h:200,bg:'#ffffff'});const c=t.image,g=c.getContext('2d');g.strokeStyle='#111';g.lineWidth=14;g.strokeRect(7,7,186,186);t.needsUpdate=true;LTX.set(v,t);return t}
 const KTX=new Map();function kmTex(k){if(KTX.has(k))return KTX.get(k);const t=textTex([{t:String(k),s:90,c:'#111'}],{w:160,h:200,bg:'#f4f4f4'});KTX.set(k,t);return t}
 let LIMS=[];
-function updChunks(s){const c=Math.floor(s/CH);for(let k=c-1;k<=c+7;k++){if(k<0)continue;if(!chunks.has(k)){const g=buildChunk(k);if(g)chunks.set(k,g)}}for(const[k,g] of chunks)if(k<c-2||k>c+9){FALL=FALL.filter(f=>f.ci!==k);{const keep=[];for(const sm of SMS){let p=sm.o;while(p.parent&&p.parent!==g)p=p.parent;if(p.parent!==g)keep.push(sm)}SMS=keep}XOM=XOM.filter(m=>m.ci!==k);scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose()});chunks.delete(k)}}
+function updChunks(s){const c=Math.floor(s/CH);let built=0;for(let k=c-1;k<=c+7;k++){if(k<0)continue;if(!chunks.has(k)){if(k>c+1&&built>=1)continue;const g=buildChunk(k);built++;if(g)chunks.set(k,g)}}// 每個畫面最多預先建一塊遠方場景，避免一次建很多造成卡頓
+for(const[k,g] of chunks)if(k<c-2||k>c+9){FALL=FALL.filter(f=>f.ci!==k);{const keep=[];for(const sm of SMS){let p=sm.o;while(p.parent&&p.parent!==g)p=p.parent;if(p.parent!==g)keep.push(sm)}SMS=keep}XOM=XOM.filter(m=>m.ci!==k);scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose()});chunks.delete(k)}}
 // 號誌燈（動態，獨立於區段幾何）
 const LAMPG=new THREE.SphereGeometry(.2,12,8),LAMPM={G:new THREE.MeshBasicMaterial({color:0x2bff7a}),Y:new THREE.MeshBasicMaterial({color:0xffc21a}),R:new THREE.MeshBasicMaterial({color:0xff2a2a}),off:new THREE.MeshBasicMaterial({color:0x222222})};
 const sigLamps=new Map();function updSigLamps(s){for(const sg of SIG){const near=sg.s>s-200&&sg.s<s+3200&&sg.pos;let L=sigLamps.get(sg.i);if(near&&!L){L=new THREE.Group();for(let k=0;k<3;k++){const m=new THREE.Mesh(LAMPG,LAMPM.off);m.position.set(0,5.75-k*.45,0);L.add(m)}L.position.set(sg.pos.x,elvAt(sg.s),sg.pos.z);L.rotation.y=-sg.pos.h-Math.PI/2;scene.add(L);sigLamps.set(sg.i,L)}
@@ -995,7 +996,8 @@ function atpTick(dt){const kmh=tr.v*3.6,lim=limAt(tr.s,T),ns=latAt(tr.s)>2||(lea
 
 /* ================= 主迴圈 ================= */
 let last=performance.now(),acc=0;
-function loop(now){if(window.__MODELVIEW){requestAnimationFrame(loop);return}let dtR=Math.min(.1,(now-last)/1000);last=now;if(running){let dt=dtR*TS;while(dt>0){const h=Math.min(.05,dt);step(h);dt-=h}}render();requestAnimationFrame(loop)}
+const PR0=Math.min(devicePixelRatio||1,2);let PR=PR0,FT=16,FTt=0;function adaptRes(ms){FT=FT*.95+ms*.05;FTt+=ms;if(FTt<2500)return;FTt=0;if(FT>26&&PR>.75){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR)}else if(FT<14&&PR<PR0){PR=Math.min(PR0,PR+.25);renderer.setPixelRatio(PR)}}
+function loop(now){if(window.__MODELVIEW){requestAnimationFrame(loop);return}let dtR=Math.min(.1,(now-last)/1000);adaptRes(Math.min(100,now-last));last=now;if(running){let dt=dtR*TS;while(dt>0){const h=Math.min(.05,dt);step(h);dt-=h}}render();requestAnimationFrame(loop)}
 function step(dt){clock+=dt;physics(dt);derailTick();fallTick(dt);xoTick(dt);leaderStep(dt);updSignals();atpTick(dt);passCheck();departCheck();if(tr.doors)tr.doorT+=dt;{if(tr.closeT>0)tr.closeT-=dt;const tg=tr.doors||tr.closeT>0?1:0,d=tg-(tr.dA||0);tr.dA=(tr.dA||0)+Math.sign(d)*Math.min(Math.abs(d),dt/2.2)}oppoTick(dt);paxTick(dt);
   // 終點：在終點站開門後即結束
   if(tr.s>ST[B].s+400&&!tr.done){finish()}}
@@ -1020,7 +1022,7 @@ function hud(){approachTick();depotTick();overtakeTick();{const el=$('tbw');if(T
 function render(){if(!TRN){NY.tick();renderer.render(scene,camera);return}const q=at(tr.s);updChunks(tr.s);updSigLamps(tr.s);poseTrain(TRN,tr.s,latAt,1);if(tr.derail){const D=tr.derail;TRN.userData.cars.forEach((c,k)=>{const e0=Math.max(0,Math.min(1,(D.t-k*.09)/1.2)),e=e0*e0*(3-2*e0),h=-c.rotation.y,nx=-Math.sin(h),nz=Math.cos(h),sl=D.side*e*(2.4+(k%3)*.7);c.rotation.order='YXZ';c.rotation.y+=D.side*.3*Math.sin(k*1.9+1)*e;c.rotation.x=D.side*e*1.52;c.position.x+=nx*sl;c.position.z+=nz*sl;c.position.y+=Math.sin(e*Math.PI)*.9})}else TRN.userData.cars.forEach(c=>{c.rotation.x=0});{const d=tr.dA||0,pop=Math.min(1,d*5),sl=Math.max(0,(d-.18)/.82),e=sl*sl*(3-2*sl);const dside=tr.dside||-1;for(const L of TRN.userData.leaves||[]){const op=L.sz===dside?1:0;L.m.position.x=L.x0+L.sd*L.amt*e*op;L.m.position.z=L.sz*(1.479+.012+(L.plug?.07*pop*op:0))}}if(leader&&!leader.gone)poseTrain(leader.G,leader.s,0,1);
   const ug=ugAt(tr.s);scene.background.set(ug?'#141414':'#9cc3e3');scene.fog.color.copy(scene.background);scene.fog.near=ug?60:900;scene.fog.far=ug?420:5200;hemi.intensity=ug?.25:.75;sun.intensity=ug?0:1.15;ugLight.intensity=ug?.55:0;
   sun.position.set(q.x+300,500,q.z+200);sun.target.position.set(q.x,0,q.z);GROUND.position.x=Math.round(q.x/30)*30;GROUND.position.z=Math.round(q.z/30)*30;GROUND.material.map.offset.set(GROUND.position.x/30,-GROUND.position.z/30);GROUND.visible=!ug;
-  const t=performance.now()/1000,sway=Math.sin(t*1.7)*.012*Math.min(1,tr.v/20),bump=(Math.sin(tr.s*.9)*.5+Math.sin(tr.s*2.3)*.5)*.006*Math.min(1,tr.v/15);
+  const t=performance.now()/1000,sway=Math.sin(t*1.3)*.0035*Math.min(1,tr.v/20),bump=(Math.sin(tr.s*.9)*.5+Math.sin(tr.s*2.3)*.5)*.003*Math.min(1,tr.v/15)*(tr.v>60?60/tr.v:1);
   if(window.__g&&__g.camOv){const o=__g.camOv,f=at(tr.s+o[0]),nx=-Math.sin(f.h),nz=Math.cos(f.h);camera.position.set(f.x+nx*o[2],o[1],f.z+nz*o[2]);const tg=at(tr.s+(o[3]!==undefined?o[3]:Math.min(0,o[0])*.3-4));camera.lookAt(tg.x+nx*(o[4]||0),o[5]!==undefined?o[5]:2.2,tg.z+nz*(o[4]||0));CAB.visible=false;TRN.visible=true}
   else if(view===0){// 跟車視角：從第二節車廂上方斜後方看前方，看得到列車和前方路線、月台
     CAB.visible=false;TRN.visible=true;const b=at(tr.s-46),nx=-Math.sin(b.h),nz=Math.cos(b.h);camera.position.set(b.x+nx*-6.5,6.6,b.z+nz*-6.5);const f=at(tr.s+48);camera.lookAt(f.x+nx*-.5,2.2,f.z+nz*-.5)}
@@ -1032,9 +1034,9 @@ function render(){if(!TRN){NY.tick();renderer.render(scene,camera);return}const 
   {const qq=at(tr.s),LL=latAt(tr.s-(view===3?T.len:view>=2?26:0));camera.position.x+=-Math.sin(qq.h)*LL;camera.position.z+=Math.cos(qq.h)*LL;camera.position.y+=elvAt(tr.s);}
   sparkTick(1/60);platTick(performance.now());if(tr.derail&&tr.derail.t<3){const k=.5*(1-tr.derail.t/3);camera.position.x+=(Math.random()-.5)*k;camera.position.y+=(Math.random()-.5)*k}
   {const kmh=tr.v*3.6;tr.aS=(tr.aS||0)*.93+(tr.acc||0)*.07;const sp=T.turbo?Math.min(1,kmh/1000):Math.min(1,kmh/130)*.35;
-   const fv=62+sp*26+Math.max(-3,Math.min(6,tr.aS*2.6));camera.fov+=(fv-camera.fov)*.08;camera.updateProjectionMatrix();
+   const fv=62+sp*26+Math.max(-3,Math.min(6,tr.aS*(view===1?1:2.6)));camera.fov+=(fv-camera.fov)*.04;camera.updateProjectionMatrix();
    if(view!==1)camera.translateZ(Math.max(0,tr.aS)*(T.turbo?2.2:1.2));
-   const sh=sp*sp*(view===1?.05:.12);if(sh>.002){camera.position.x+=(Math.random()-.5)*sh;camera.position.y+=(Math.random()-.5)*sh;camera.rotation.z+=(Math.random()-.5)*sh*.03}
+   const sh=sp*sp*(view===1?.016:.05);if(sh>.001){const t2=performance.now()/1000;camera.position.x+=Math.sin(t2*23.1)*Math.sin(t2*6.3)*sh;camera.position.y+=Math.sin(t2*29.7+1)*Math.sin(t2*4.7)*sh*.6}
    ZB.k=T.turbo?Math.max(0,(kmh-120)/880)*.075:Math.max(0,(kmh-80)/50)*.014}
   NY.tick();if(NY.on)ZB.k=0;
   hud();audioTick();zbRender()}
