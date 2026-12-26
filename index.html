@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-26 bugfix2 -->
+<!-- build 2026-12-26 bugfix4 -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +170,8 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
 <div id="mtBar" role="status">系統維護中（每週五 21:00–22:00），遊戲可能暫時不穩定或無法更新</div>
 <div id="anWrap" role="dialog" aria-modal="true" aria-labelledby="anTitle"><div id="anBox">
   <h3 id="anTitle">公告</h3>
+  <div class="an-item an-geo"><div class="an-t">🛠 屏東月台水泥牆已修復（12/26）</div>
+  <ul><li>今天收到非常多玩家回報，感謝大家！</li><li>修正屏東～潮州高架段（屏東、歸來、麟洛、西勢、竹田、潮州）車站旁出現斜斜的水泥牆、擋在軌道中間的問題</li><li><b>如果還看到水泥牆，請把遊戲關掉重開一次（或重新整理頁面）</b>，才會載入修正後的版本</li><li>如果還有問題，歡迎再填寫意見箱告訴我們</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">🛠 BUG 修正（12/26 14:55 已修復）</div>
   <ul><li>地下段兩條正線之間不再有水泥柱，換軌不會穿過柱子</li><li>待避線與正線以道岔相連，區間車會駛入待避線讓自強號從本線超越</li><li>追上前方列車時會發生衝撞，不能再直接穿越區間車</li><li>修正部分車站站房、天橋蓋在股道上的問題</li><li>下車旅客只會走在月台上，不會跑到鐵軌</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">🗺️ 全台地理環境更新（12/25 維護後上線）</div>
@@ -452,10 +454,10 @@ float gl=0.;{float K=${k.toFixed(2)};float big=vn(vWP*.07),mid=vn(vWP*.9),fine=v
 roughnessFactor=clamp(roughnessFactor*(.8+.45*vn(vWP*1.3))+${(k*.08).toFixed(3)}*vn(vWP*9.),.05,1.);roughnessFactor=mix(roughnessFactor,.22,gl);`).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.25,gl);')};m.customProgramCacheKey=()=>'grime-'+key;return m}
 function Parts(flat){const L=[];const api={box(w,h,d,c,x,y,z,rx=0,ry=0,rz=0){if(!flat&&Math.min(w,h,d)>=.25&&Math.max(w,h,d)<60)L.push([CHB(w,h,d),c,x,y,z,rx,ry,rz,1,1,1]);else L.push([GB,c,x,y,z,rx,ry,rz,w,h,d]);return api},
   g(geo,c,x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){L.push([geo,c,x,y,z,rx,ry,rz,sx,sy,sz]);return api},count:()=>L.length,
-  build(){let n=0;const arr=L.map(p=>{let gi=NI.get(p[0]);if(!gi){gi=p[0].index?p[0].toNonIndexed():p[0];NI.set(p[0],gi)}n+=gi.attributes.position.count;return gi});const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;
-    L.forEach((p,i)=>{const gi=arr[i];_e.set(p[5],p[6],p[7]);_q.setFromEuler(_e);_m.compose(_p.set(p[2],p[3],p[4]),_q,_s.set(p[8],p[9],p[10]));const P2=gi.attributes.position.array,N2=gi.attributes.normal.array,nm=new THREE.Matrix3().getNormalMatrix(_m),v=new THREE.Vector3();_c.set(p[1]).convertSRGBToLinear();const jit=1+((((i+7)*2654435761)>>>0)%1000/1000-.5)*.06;
-      for(let k=0;k<P2.length/3;k++){v.set(P2[k*3],P2[k*3+1],P2[k*3+2]).applyMatrix4(_m);pos[(o+k)*3]=v.x;pos[(o+k)*3+1]=v.y;pos[(o+k)*3+2]=v.z;v.set(N2[k*3],N2[k*3+1],N2[k*3+2]).applyMatrix3(nm).normalize();nor[(o+k)*3]=v.x;nor[(o+k)*3+1]=v.y;nor[(o+k)*3+2]=v.z;col[(o+k)*3]=_c.r*jit;col[(o+k)*3+1]=_c.g*jit;col[(o+k)*3+2]=_c.b*jit}o+=P2.length/3});
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeBoundingSphere();return g}};return api}
+  build(){let n=0;const arr=L.map(p=>{let gi=NI.get(p[0]);if(!gi){gi=p[0].index?p[0].toNonIndexed():p[0];NI.set(p[0],gi)}n+=gi.attributes.position.count;return gi});const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;const PR=new Int32Array(L.length+1);
+    L.forEach((p,i)=>{const gi=arr[i];PR[i]=o;_e.set(p[5],p[6],p[7]);_q.setFromEuler(_e);_m.compose(_p.set(p[2],p[3],p[4]),_q,_s.set(p[8],p[9],p[10]));const P2=gi.attributes.position.array,N2=gi.attributes.normal.array,nm=new THREE.Matrix3().getNormalMatrix(_m),v=new THREE.Vector3();_c.set(p[1]).convertSRGBToLinear();const jit=1+((((i+7)*2654435761)>>>0)%1000/1000-.5)*.06;
+      for(let k=0;k<P2.length/3;k++){v.set(P2[k*3],P2[k*3+1],P2[k*3+2]).applyMatrix4(_m);pos[(o+k)*3]=v.x;pos[(o+k)*3+1]=v.y;pos[(o+k)*3+2]=v.z;v.set(N2[k*3],N2[k*3+1],N2[k*3+2]).applyMatrix3(nm).normalize();nor[(o+k)*3]=v.x;nor[(o+k)*3+1]=v.y;nor[(o+k)*3+2]=v.z;col[(o+k)*3]=_c.r*jit;col[(o+k)*3+1]=_c.g*jit;col[(o+k)*3+2]=_c.b*jit}o+=P2.length/3});PR[L.length]=o;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeBoundingSphere();g.userData.parts=PR;return g}};return api}
 const VC=grime(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0}),'vc',1),VCM=grime(new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.42,metalness:.22,clearcoat:.25,clearcoatRoughness:.4}),'vcm',.75),VCB=new THREE.MeshBasicMaterial({vertexColors:true}),GLASS=new THREE.MeshStandardMaterial({color:0x0e1822,roughness:.08,metalness:.6});
 const cyl=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s);
 const _tc=new THREE.Color();
@@ -465,7 +467,7 @@ function loftGeo(secs,M,colf,capEnd,capStart=true){const pos=[],col=[],idx=[];
   if(capStart){const F=secs[0],ci=pos.length/3;pos.push(F.x-.01,(F.yb+F.yt)/2,0);_tc.set(colf(F.x,(F.yb+F.yt)/2,0,F)).convertSRGBToLinear();col.push(_tc.r,_tc.g,_tc.b);for(let j=0;j<M;j++)idx.push(j,(j+1)%M,ci)}
   if(capEnd){const L=secs[secs.length-1],ci=pos.length/3;pos.push(L.x+.01,(L.yb+L.yt)/2,0);_tc.set(colf(L.x,(L.yb+L.yt)/2,0,L)).convertSRGBToLinear();col.push(_tc.r,_tc.g,_tc.b);const o=(secs.length-1)*M;for(let j=0;j<M;j++)idx.push(o+j,ci,o+(j+1)%M)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();const n=g.toNonIndexed();g.dispose();return n}
-function mergeGeos(L){let n=0;for(const g of L)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;for(const g of L){P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);C.set(g.attributes.color.array,o*3);o+=g.attributes.position.count}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.computeBoundingSphere();return g}
+function mergeGeos(L){let n=0;for(const g of L)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;const PR=[];for(const g of L){const pr0=g.userData&&g.userData.parts;if(pr0){for(let k=0;k<pr0.length-1;k++)PR.push(o+pr0[k])}else PR.push(o);P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);C.set(g.attributes.color.array,o*3);o+=g.attributes.position.count}PR.push(o);const g=new THREE.BufferGeometry();g.userData.parts=Int32Array.from(PR);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.computeBoundingSphere();return g}
 // 文字招牌貼圖
 function textTex(lines,o={}){const W=o.w||512,H=o.h||128,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle=o.bg||'#ffffff';g.fillRect(0,0,W,H);if(o.band){g.fillStyle=o.band;g.fillRect(0,H*.78,W,H*.22)}
   lines.forEach((l,i)=>{g.fillStyle=l.c||o.fg||'#111';g.font=`${l.w||900} ${l.s||64}px "Noto Sans TC",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(l.t,W/2,l.y!=null?l.y:H/2)});const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
@@ -550,7 +552,9 @@ function raiseChunk(g,s0,s1){if(!ELV.some(e=>e[1]+700>s0&&e[0]-700<s1))return;co
   const pr=(x,z)=>{let bi=0,bd=1e18;for(let i=0;i<S.length;i+=6){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<bd){bd=d;bi=i}}for(let i=Math.max(0,bi-6);i<Math.min(S.length,bi+7);i++){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<bd){bd=d;bi=i}}const q=S[bi];return[q[2],(x-q[0])*q[3]+(z-q[1])*q[4]]};
   const EXL=stExtraList(s0-100,s1+100),inC=(l,s)=>{const[a,b]=exAt(EXL,s);return l>-9.6-a&&l<TRACK2+9.6+b},wp=new THREE.Vector3();g.updateMatrixWorld(true);const lift=new Set();
   g.traverse(o=>{if(!o.geometry||o.material===M.grass)return;const id=o.position.lengthSq()<1e-9&&o.rotation.y===0&&(o.parent===g||(o.parent.position.lengthSq()<1e-9&&o.parent.rotation.y===0));
-    if(id){const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){const[s,l]=pr(P.getX(i),P.getZ(i));if(inC(l,s)){const h=elvAt(s);if(h>0)P.setY(i,P.getY(i)+h)}}P.needsUpdate=true;o.geometry.computeBoundingSphere();o.geometry.computeBoundingBox&&o.geometry.computeBoundingBox()}
+    if(id){const P=o.geometry.attributes.position,PR=o.geometry.userData&&o.geometry.userData.parts;
+      if(PR){for(let k=0;k<PR.length-1;k++){const a=PR[k],b=PR[k+1];if(b<=a)continue;let cx=0,cz=0;for(let i=a;i<b;i++){cx+=P.getX(i);cz+=P.getZ(i)}const[sc,lc]=pr(cx/(b-a),cz/(b-a));if(!inC(lc,sc))continue;for(let i=a;i<b;i++){const h=elvAt(pr(P.getX(i),P.getZ(i))[0]);if(h>0)P.setY(i,P.getY(i)+h)}}}
+      else for(let i=0;i<P.count;i++){const[s,l]=pr(P.getX(i),P.getZ(i));if(inC(l,s)){const h=elvAt(s);if(h>0)P.setY(i,P.getY(i)+h)}}P.needsUpdate=true;o.geometry.computeBoundingSphere();o.geometry.computeBoundingBox&&o.geometry.computeBoundingBox()}
     else{let t=o;while(t.parent&&t.parent!==g)t=t.parent;if(lift.has(t))return;t.getWorldPosition(wp);const[s,l]=pr(wp.x,wp.z);if(inC(l,s)){const h=elvAt(s);if(h>0){t.position.y+=h;lift.add(t)}}}});
   // 高架橋結構：橋面板、側牆、橋墩
   const vp=Parts(),VEX=stExtraList(s0,s1);for(let s=Math.ceil(s0/6)*6;s<s1;s+=6){const h=elvAt(s);if(h<1.5)continue;const q=at(s),nx=-Math.sin(q.h),nz=Math.cos(q.h),[wl,wr]=exAt(VEX,s),co=TRACK2/2+(wr-wl)/2,dx=q.x+nx*co,dz=q.z+nz*co,cx=q.x+nx*TRACK2/2,cz=q.z+nz*TRACK2/2;
@@ -1247,7 +1251,7 @@ function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());tr
     catch(e){M.textContent='送出失敗，請檢查網路後再試'}S.disabled=false}}
 
 {// 公告與每週五 21–22 點維護提示（以台灣時間判斷）
-  const W=$('anWrap'),B=$('anBtn'),K='tra_notice_bug1226';try{if(!localStorage.getItem(K))B.classList.add('new')}catch(e){}
+  const W=$('anWrap'),B=$('anBtn'),K='tra_notice_pt1226';try{if(!localStorage.getItem(K))B.classList.add('new')}catch(e){}
   const open=()=>{W.classList.add('on');B.classList.remove('new');try{localStorage.setItem(K,'1')}catch(e){}setTimeout(()=>$('anClose').focus(),50)},close=()=>W.classList.remove('on');
   B.onclick=open;$('anClose').onclick=close;W.addEventListener('click',e=>{if(e.target===W)close()});W.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});
   const inMt=()=>{try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date());const wd=f.find(x=>x.type==='weekday').value,h=+f.find(x=>x.type==='hour').value%24;const nw=Date.now();if(nw>=Date.parse('2026-12-26T06:50:00Z')&&nw<Date.parse('2026-12-26T06:55:00Z'))return true;return wd==='Fri'&&h===21}catch(e){return false}};
@@ -1398,6 +1402,14 @@ if(window.__MODELVIEW){document.querySelectorAll('.ov,#ovStart,#ovEnd,#hud,.hud'
   window.__mv={setV,V};
   (function mv(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=48;camera.updateProjectionMatrix();camera.position.copy(pos);camera.lookAt(tgt);renderer.render(MS,camera);requestAnimationFrame(mv)})()}
 })();
+</script>
+<script>/* 新版本提醒：遊戲網站有更新時，提示玩家重開遊戲 */
+(()=>{if(!/github\.io$/.test(location.hostname))return;const cur=(document.documentElement.outerHTML.match(/<!-- build ([^>]*?) -->/)||[])[1];if(!cur)return;
+const b=document.createElement('div');b.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#1d8a3e;color:#fff;font:700 16px/1.45 system-ui,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none;max-width:92vw;text-align:center';
+b.innerHTML='遊戲已更新！請重開遊戲（重新整理）以載入新版本 <button type="button" style="margin-left:10px;font:700 15px system-ui;border:0;border-radius:8px;padding:6px 12px;background:#fff;color:#14202d;cursor:pointer">立即重開</button>';
+b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b);
+const chk=async()=>{try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/<!-- build ([^>]*?) -->/);if(m&&m[1]!==cur)b.style.display='block'}catch(e){}};
+setTimeout(chk,60000);setInterval(chk,180000)})();
 </script>
 <script>/* 維護前 5 分鐘提醒：每週五 20:55–21:00（台灣時間）顯示倒數 */
 (()=>{const b=document.createElement('div');b.id='preMt';b.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99998;background:#f0b429;color:#14202d;font:700 16px/1.45 system-ui,sans-serif;padding:10px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none;text-align:center;max-width:92vw';document.body.appendChild(b);
