@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-26 bugfix4 -->
+<!-- build 2026-12-26 bugfix5 -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +84,14 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:4px;border-
 #mc{width:72px;height:calc(100vh - 80px);max-height:280px}
 #btns{right:max(94px,calc(env(safe-area-inset-right) + 94px));gap:5px}.rb{width:64px;padding:6px 0;font-size:12px}
 }
+
+/* 手機橫向遊玩 */
+.land-btn{display:none;width:100%;margin:0 0 10px;min-height:46px;border-radius:12px;border:1px solid #3d6a99;background:#16314f;color:#e8f1fb;font:700 16px/1.2 inherit;cursor:pointer}
+#landPill{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 236px);white-space:nowrap;transform:translateX(-50%);z-index:65;display:none;gap:8px;align-items:center;background:rgba(15,27,43,.92);color:#fff;border:1px solid #3d6a99;border-radius:999px;padding:6px 6px 6px 14px;font:600 14px/1.2 inherit;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#landPill button{border:0;border-radius:999px;padding:8px 12px;font:700 14px inherit;cursor:pointer}
+#landGo{background:#f0a11a;color:#14202d}#landX{background:#2c3a48;color:#fff}
+@media (pointer:coarse){.land-btn{display:block}}
+@media (pointer:coarse) and (orientation:portrait){body.running #landPill{display:flex}}
 /* 意見箱（左上角）與遊玩人數（右上角） */
 #fbBtn{position:fixed;left:12px;top:max(10px,env(safe-area-inset-top));z-index:60;background:#c8102e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #anBtn{position:fixed;left:94px;top:max(10px,env(safe-area-inset-top));z-index:60;background:#1f5bb5;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -170,6 +178,8 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
 <div id="mtBar" role="status">系統維護中（每週五 21:00–22:00），遊戲可能暫時不穩定或無法更新</div>
 <div id="anWrap" role="dialog" aria-modal="true" aria-labelledby="anTitle"><div id="anBox">
   <h3 id="anTitle">公告</h3>
+  <div class="an-item an-geo"><div class="an-t">🚉 玩家意見更新：可以開進待避線</div>
+  <ul><li>在本線（或右軌）往外側再按一次「◀ 左軌」／「右軌 ▶」，就會扳動前方車站的道岔駛入待避線；在待避線裡再往外按，可以再往外一股。出站道岔會自動接回本線</li><li>待避線旁邊有島式月台時可以停車開門；沒有月台的側線不能開門。待避線上已經有列車時道岔不會扳動</li><li>修正待避線、側線超出車站範圍穿模：多股待避線的道岔改成一股接一股相連，側線不再穿過圍籬、電車線桿與隧道</li><li>修正高架車站側線超出護欄、高架橋面一段一段斷開的問題</li><li>手機可以橫著玩：開始畫面新增「手機橫向全螢幕遊玩」按鈕，直拿時畫面上也會提示</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">🛠 屏東月台水泥牆已修復（12/26）</div>
   <ul><li>今天收到非常多玩家回報，感謝大家！</li><li>修正屏東～潮州高架段（屏東、歸來、麟洛、西勢、竹田、潮州）車站旁出現斜斜的水泥牆、擋在軌道中間的問題</li><li><b>如果還看到水泥牆，請把遊戲關掉重開一次（或重新整理頁面）</b>，才會載入修正後的版本</li><li>如果還有問題，歡迎再填寫意見箱告訴我們</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">🛠 BUG 修正（12/26 14:55 已修復）</div>
@@ -185,6 +195,7 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
   <div class="an-d">台灣時間。維護期間會進行遊戲更新與系統調整，遊戲可能暫時無法正常遊玩，或畫面需要重新整理才會看到新版本。造成不便，敬請見諒。</div></div>
   <div class="an-row"><button id="anClose" type="button">知道了</button></div>
 </div></div>
+<div id="landPill" role="note">轉成橫向畫面更大<button type="button" id="landGo">橫向遊玩</button><button type="button" id="landX" aria-label="關閉提示">✕</button></div>
 <button id="fbBtn" type="button">意見箱</button>
 <div id="fbWrap" role="dialog" aria-modal="true" aria-labelledby="fbT"><div id="fbBox">
   <h3 id="fbT">意見箱</h3>
@@ -252,9 +263,11 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
     <div><kbd>H</kbd>鳴笛</div>
     <div><kbd>V</kbd>切換視角（跟車／第一人稱駕駛座／左側／車尾／右側）</div>
     <div><kbd>T</kbd>切換時間速度</div>
+    <div><kbd>A</kbd><kbd>D</kbd>換到左／右軌；已在最外側時再按，可駛入前方車站的待避線</div>
   </div>
-  <p style="font-size:12.5px">手機：拖右下角的把手（上＝力行、下＝制動），按「開門」「緊急」「鳴笛」。<br>規則：超過速限會被 ATP 自動煞車扣分；闖紅燈會緊急停車重扣分；停車位置差 1 公尺內滿分，差 10 公尺以上不能開門，要慢慢對準；提早發車也會扣分。</p>
+  <p style="font-size:12.5px">手機：拖右下角的把手（上＝力行、下＝制動），按「開門」「緊急」「鳴笛」，「◀ 左軌」「右軌 ▶」換軌或駛入待避線。<br>規則：超過速限會被 ATP 自動煞車扣分；闖紅燈會緊急停車重扣分；停車位置差 1 公尺內滿分，差 10 公尺以上不能開門，要慢慢對準；提早發車也會扣分。</p>
   <div id="best"></div>
+  <button type="button" id="bLand" class="land-btn">📱 手機橫向全螢幕遊玩</button>
   <button class="big" id="bGo">出發</button>
 </div></div>
 
@@ -524,7 +537,7 @@ function buildFar(cx,cz,sNow){if(!DEM)return;const HALF=24000,SP=300,N=Math.roun
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
   if(FAR.mesh){scene.remove(FAR.mesh);FAR.mesh.geometry.dispose()}FAR.mesh=new THREE.Mesh(g,TERM);FAR.mesh.receiveShadow=true;FAR.mesh.position.y=-.06;scene.add(FAR.mesh);FAR.cx=cx;FAR.cz=cz}
 function farTick(s,ug){if(!DEM)return;const q=at(s);if(Math.hypot(q.x-FAR.cx,q.z-FAR.cz)>6000)buildFar(Math.round(q.x/300)*300,Math.round(q.z/300)*300,s);if(FAR.mesh)FAR.mesh.visible=!ug}
-const TUNFLOOR=new THREE.MeshStandardMaterial({color:0x45423d,roughness:1});let _TK=[],_TB=false,_SB=false,_EXL=[];function place(p,s,off,y,fn){if(_EXL.length&&!_TB&&!_SB&&(off<-9.6||off>TRACK2+9.6)){const[a,b]=exAt(_EXL,s);if((off<-9.6&&off>-15.6-a)||(off>TRACK2+9.6&&off<TRACK2+15.6+b))return}if(_TK.length&&!_TB&&off>-70&&off<TRACK2+70&&(off<-1.6||off>TRACK2+1.6)){for(const t of _TK)if(s>t[0]-8&&s<t[1]+8)return}const q=at(s),nx=-Math.sin(q.h),nz=Math.cos(q.h);fn(q.x+nx*off,y,q.z+nz*off,q.h)}
+const TUNFLOOR=new THREE.MeshStandardMaterial({color:0x45423d,roughness:1});let _TK=[],_TB=false,_SB=false,_EXL=[];function place(p,s,off,y,fn){if(_EXL.length&&!_TB&&!_SB&&(off<-3||off>TRACK2+3)){const[a,b]=exAt(_EXL,s);if((a>0&&off<-3&&off>-15.6-a)||(b>0&&off>TRACK2+3&&off<TRACK2+15.6+b))return}if(_TK.length&&!_TB&&off>-70&&off<TRACK2+70&&(off<-1.6||off>TRACK2+1.6)){for(const t of _TK)if(s>t[0]-8&&s<t[1]+8)return}const q=at(s),nx=-Math.sin(q.h),nz=Math.cos(q.h);fn(q.x+nx*off,y,q.z+nz*off,q.h)}
 const TRACK2=4.3; // 對向線路中心偏移
 // 判斷是否為彎道：前後 120 公尺的方向變化
 function isCurve(s){const a=at(Math.max(0,s-120)).h,b=at(Math.min(TRK.L,s+120)).h;let d=Math.abs(b-a);if(d>Math.PI)d=Math.PI*2-d;return d>.02}
@@ -546,7 +559,7 @@ function fallTick(dt){for(const f of FALL){if(f.t<0){if(f.fall&&Math.abs(tr.s-f.
     if(f.t>=2.2)continue;f.t+=dt;const x=Math.min(1,f.t/1.5),a=(x*x)*1.5,b=f.t>1.5?Math.sin((f.t-1.5)*14)*.06*Math.max(0,1-(f.t-1.5)/.7):0;f.m.rotation.x=f.side*(a-b)}}
 function treeSnd(d){const t=ac.currentTime,n=ac.sampleRate*1.2,bf=ac.createBuffer(1,n,ac.sampleRate),c=bf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ac.createBufferSource();src.buffer=bf;const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=700;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+1.3);g.gain.exponentialRampToValueAtTime(.001,t+2.4);src.connect(fl);fl.connect(g);g.connect(SND.out);src.start(t+.3)}
 // 車站額外股道（島式月台外側）向兩側延伸的寬度：用於高架車站的橋面與抬升範圍
-function stExtraList(s0,s1){const out=[];for(let i=0;i<ST.length;i++){const st=ST[i];const nk=Math.max(1,sxReach(i)),ra=st.s-Math.max(340,PLN(i)+120+100*(nk-1)),rb=st.s+125+100*(nk-1);if(rb<s0||ra>s1)continue;const PC=PCFG(i),cL=PC.L.filter(x=>x==='I').length,cR=PC.R.filter(x=>x==='I').length,K=stTrk(i);const wl=K.nL?sideOuter(PC.L)+4.6*K.nL:cL*9.95,wr=K.nR?sideOuter(PC.R)+4.6*K.nR:cR*9.95;if(wl||wr)out.push([ra,rb,wl?wl+3:0,wr?wr+3:0])}return out}
+function stExtraList(s0,s1){const out=[];for(let i=0;i<ST.length;i++){const st=ST[i];const nk=Math.max(1,sxReach(i)),ra=st.s-Math.max(340,PLN(i)+120+110*(nk-1)),rb=st.s+125+110*(nk-1);if(rb<s0||ra>s1)continue;const PC=PCFG(i),cL=PC.L.filter(x=>x==='I').length,cR=PC.R.filter(x=>x==='I').length,K=stTrk(i);const wl=K.nL?sideOuter(PC.L)+4.6*K.nL:cL*9.95,wr=K.nR?sideOuter(PC.R)+4.6*K.nR:cR*9.95;if(wl||wr)out.push([ra,rb,wl?wl+3:0,wr?wr+3:0])}return out}
 const exAt=(L,s)=>{let a=0,b=0;for(const e of L)if(s>=e[0]&&s<=e[1]){a=Math.max(a,e[2]);b=Math.max(b,e[3])}return[a,b]};
 function raiseChunk(g,s0,s1){if(!ELV.some(e=>e[1]+700>s0&&e[0]-700<s1))return;const S=[];for(let s=s0-80;s<=s1+80;s+=4){const q=at(s);S.push([q.x,q.z,s,-Math.sin(q.h),Math.cos(q.h)])}
   const pr=(x,z)=>{let bi=0,bd=1e18;for(let i=0;i<S.length;i+=6){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<bd){bd=d;bi=i}}for(let i=Math.max(0,bi-6);i<Math.min(S.length,bi+7);i++){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<bd){bd=d;bi=i}}const q=S[bi];return[q[2],(x-q[0])*q[3]+(z-q[1])*q[4]]};
@@ -557,8 +570,8 @@ function raiseChunk(g,s0,s1){if(!ELV.some(e=>e[1]+700>s0&&e[0]-700<s1))return;co
       else for(let i=0;i<P.count;i++){const[s,l]=pr(P.getX(i),P.getZ(i));if(inC(l,s)){const h=elvAt(s);if(h>0)P.setY(i,P.getY(i)+h)}}P.needsUpdate=true;o.geometry.computeBoundingSphere();o.geometry.computeBoundingBox&&o.geometry.computeBoundingBox()}
     else{let t=o;while(t.parent&&t.parent!==g)t=t.parent;if(lift.has(t))return;t.getWorldPosition(wp);const[s,l]=pr(wp.x,wp.z);if(inC(l,s)){const h=elvAt(s);if(h>0){t.position.y+=h;lift.add(t)}}}});
   // 高架橋結構：橋面板、側牆、橋墩
-  const vp=Parts(),VEX=stExtraList(s0,s1);for(let s=Math.ceil(s0/6)*6;s<s1;s+=6){const h=elvAt(s);if(h<1.5)continue;const q=at(s),nx=-Math.sin(q.h),nz=Math.cos(q.h),[wl,wr]=exAt(VEX,s),co=TRACK2/2+(wr-wl)/2,dx=q.x+nx*co,dz=q.z+nz*co,cx=q.x+nx*TRACK2/2,cz=q.z+nz*TRACK2/2;
-    vp.box(6.2,1.1,TRACK2+5.6+wl+wr,'#9fa3a6',dx,h-.6,dz,0,-q.h,0);for(const o of[-2.75-wl,TRACK2+2.75+wr])vp.box(6.2,1.3,.25,'#b4b7ba',q.x+nx*o,h+.45,q.z+nz*o,0,-q.h,0);
+  const vp=Parts(),VEX=stExtraList(s0,s1),VK=PKat(s0,s1);for(let s=Math.ceil(s0/6)*6;s<s1;s+=6){const h=elvAt(s);if(h<1.5)continue;const q=at(s),nx=-Math.sin(q.h),nz=Math.cos(q.h),[wl,wr]=exAt(VEX,s),co=TRACK2/2+(wr-wl)/2,dx=q.x+nx*co,dz=q.z+nz*co,cx=q.x+nx*TRACK2/2,cz=q.z+nz*TRACK2/2;
+    vp.box(6.2*VK,1.1,TRACK2+5.6+wl+wr,'#9fa3a6',dx,h-.6,dz,0,-q.h,0);for(const o of[-2.75-wl,TRACK2+2.75+wr])vp.box(6.2*VK,1.3,.25,'#b4b7ba',q.x+nx*o,h+.45,q.z+nz*o,0,-q.h,0);
     if(Math.round(s/6)%5===0){vp.box(2.2,h-1.1,3.6,'#a7aaad',cx,(h-1.1)/2,cz,0,-q.h,0);vp.box(2.6,.5,TRACK2+3.2,'#9a9ea2',cx,h-1.3,cz,0,-q.h,0)}}
   const vm=new THREE.Mesh(vp.build(),VC);vm.castShadow=true;vm.receiveShadow=true;g.add(vm)}
 const LEDSET=new Set('基隆,三坑,五堵,汐科,板橋,浮洲,樹林,南樹林,山佳,鳳鳴,桃園,內壢,中壢,埔心,新富,北湖,竹北,北新竹,新竹,三姓橋,千甲,新莊,竹中,六家,牡丹,福隆,大里,龜山,四城,二結,造橋,豐富,苗栗,南勢,銅鑼,三義,泰安,后里,豐原,栗林,潭子,頭家厝,松竹,太原,精武,台中,五權,大慶,烏日,新烏日,成功,日南,台中港,龍井,大肚,追分,花壇,大村,員林,永靖,社頭,林內,石榴,石龜,民雄,嘉北,水上,南靖,後壁,柳營,林鳳營,拔林,善化,南科,大橋,仁德,中洲,長榮大學,沙崙,大湖,橋頭,楠梓,新左營,左營,內惟,美術館,鼓山,三塊厝,高雄,民族,科工館,正義,鳳山,後庄,九曲堂,六塊厝,屏東,歸來,麟洛,西勢,竹田,潮州,崁頂,南州,鎮安,林邊,佳冬,東海,枋寮,加祿,內獅,枋山,大武,瀧溪,金崙,平和,壽豐,豐田,林榮新光,瑞穗,玉里,鹿野,台東,康樂,知本,太麻里,南港,松山,台北,萬華'.split(','));
@@ -572,15 +585,17 @@ let SMW={};function platTick(now){const blink=Math.floor(now/250)%2?2.6:.15;cons
   for(const[k,v] of LEDM)v.m.emissiveIntensity=near.has(k)?blink:0;
   for(const sm of SMS){const d=ST[sm.i].s-tr.s,act=(d<450&&d>-T.len)&&(sm.side===(latAt(tr.s)>2?1:-1)),key=sm.i+'|'+sm.side;const a=sm.o.userData.arm;a.rotation.x+=(((act&&(tr.v>.5||tr.closeT>0))?-2.6:0)-a.rotation.x)*.12;
     if(act&&tr.v>.5&&!SMW[key]){SMW[key]=1;whistle()}if(act&&tr.closeT>0&&SMW[key]===1){SMW[key]=2;whistle()}if(d>600||d<-T.len-50)SMW[key]=0}}
-function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)return null;const g=new THREE.Group(),p=Parts(),pf=Parts(1),gl=Parts(1),ug=ugAt(s0+CH/2),u=urban(s0+CH/2);_TK=tunIn(s0,s1);_TB=false;_SB=false;_EXL=stExtraList(s0,s1);
+let _PK=1;const PKat=(a,b)=>{const p=at(a),q=at(b);return Math.max(1,Math.hypot(q.x-p.x,q.z-p.z)/Math.max(1,b-a))*1.03};
+function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)return null;_PK=PKat(s0,Math.min(TRK.L,s0+CH));const g=new THREE.Group(),p=Parts(),pf=Parts(1),gl=Parts(1),ug=ugAt(s0+CH/2),u=urban(s0+CH/2);_TK=tunIn(s0,s1);_TB=false;_SB=false;_EXL=stExtraList(s0,s1);
   const river=RIVERS.find(r=>Math.abs(r.s-(s0+CH/2))<CH/2+r.w/2);const _sq=at(s0+CH/2),SEAS=seaAt(s0+CH/2)?Math.sign(-Math.sin(_sq.h)*seaAt(s0+CH/2))||1:0;
   // 道床、鋼軌、枕木（兩線）
+  {const mb=new THREE.Mesh(stripGeo(s0,s1,1.7,TRACK2-1.7,.018,2),M.ballast);mb.receiveShadow=true;g.add(mb)}
   for(const off of[0,TRACK2]){const bal=new THREE.Mesh(stripGeo(s0,s1,off-1.9,off+1.9,.02,4),M.ballast);bal.receiveShadow=true;g.add(bal);for(const r of[-.7175,.7175]){const m=new THREE.Mesh(stripGeo(s0,s1,off+r-.04,off+r+.04,.32,1),M.rail);g.add(m);const m2=new THREE.Mesh(stripGeo(s0,s1,off+r-.08,off+r+.08,.22,1),new THREE.MeshStandardMaterial({color:0x5e554c,roughness:.9}));g.add(m2)}
     for(let s=s0;s<s1;s+=.6){place(0,s,off,.12,(x,y,z,h)=>pf.box(.24,.16,2.4,'#6a6660',x,y,z,0,-h,0))}}
   if(!ug&&_TK.length){_TB=true;// 山岳隧道：襯砌、照明、洞口與上方山體
     for(const t of _TK){const a=Math.max(s0,t[0]),b=Math.min(s1,t[1]);if(b>a){
       g.add(new THREE.Mesh(stripGeo(a,b,-10,TRACK2+10,.005,6),TUNFLOOR));
-      for(let ss=a;ss<b;ss+=4){const w=Math.min(4.3,b-ss+.3);place(0,ss+w/2,-10.2,3.8,(x,y,z,h)=>pf.box(w,7.6,.5,'#5d5a54',x,y,z,0,-h,0));place(0,ss+w/2,TRACK2+10.2,3.8,(x,y,z,h)=>pf.box(w,7.6,.5,'#5d5a54',x,y,z,0,-h,0));place(0,ss+w/2,TRACK2/2,7.6,(x,y,z,h)=>pf.box(w,.5,TRACK2+20.8,'#47453f',x,y,z,0,-h,0))}
+      for(let ss=a;ss<b;ss+=4){const w=Math.min(4.3,b-ss+.3)*_PK;place(0,ss+w/2,-10.2,3.8,(x,y,z,h)=>pf.box(w,7.6,.5,'#5d5a54',x,y,z,0,-h,0));place(0,ss+w/2,TRACK2+10.2,3.8,(x,y,z,h)=>pf.box(w,7.6,.5,'#5d5a54',x,y,z,0,-h,0));place(0,ss+w/2,TRACK2/2,7.6,(x,y,z,h)=>pf.box(w,.5,TRACK2+20.8,'#47453f',x,y,z,0,-h,0))}
       for(let ss=Math.ceil(a/25)*25;ss<b;ss+=25)for(const off of[-9.6,TRACK2+9.6])place(0,ss,off,6.4,(x,y,z,h)=>gl.box(2.4,.18,.25,'#ffe2b0',x,y,z,0,-h,0))}
       for(const ps of[t[0],t[1]])if(ps>=s0&&ps<s1){const out=ps===t[0]?-1:1;// 洞口門框
         place(0,ps+out*1.5,-12.2,6.5,(x,y,z,h)=>p.box(3,13,4.4,'#a8a398',x,y,z,0,-h,0));place(0,ps+out*1.5,TRACK2+12.2,6.5,(x,y,z,h)=>p.box(3,13,4.4,'#a8a398',x,y,z,0,-h,0));
@@ -593,7 +608,7 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
     // 地下車站有島式月台外側股道時，隧道箱體跟著加寬（例如台南地下站 2 島 4 股道）
     const EXU=stExtraList(s0,s1),UW=s=>{const e=exAt(EXU,s);return[e[0]?Math.max(10.2,e[0]+.6):10.2,e[1]?Math.max(10.2,e[1]+.6):10.2]},UM=EXU.length?exAt(EXU.map(e=>[-1e12,1e12,e[2],e[3]]),0):[0,0];
     const tw=new THREE.Mesh(stripGeo(s0,s1,-Math.max(10,UM[0]+.6),TRACK2+Math.max(10,UM[1]+.6),0,6),M.conc);g.add(tw);
-    for(let s=s0;s<s1;s+=4){const[lw,rw]=UW(s);place(0,s,-lw,3.8,(x,y,z,h)=>pf.box(4.3,7.6,.4,'#8f8b82',x,y,z,0,-h,0));place(0,s,TRACK2+rw,3.8,(x,y,z,h)=>pf.box(4.3,7.6,.4,'#8f8b82',x,y,z,0,-h,0));place(0,s,TRACK2/2+(rw-lw)/2,7.6,(x,y,z,h)=>pf.box(4.3,.4,TRACK2+lw+rw+.4,'#5f5d59',x,y,z,0,-h,0))}
+    for(let s=s0;s<s1;s+=4){const[lw,rw]=UW(s);place(0,s,-lw,3.8,(x,y,z,h)=>pf.box(4.3*_PK,7.6,.4,'#8f8b82',x,y,z,0,-h,0));place(0,s,TRACK2+rw,3.8,(x,y,z,h)=>pf.box(4.3*_PK,7.6,.4,'#8f8b82',x,y,z,0,-h,0));place(0,s,TRACK2/2+(rw-lw)/2,7.6,(x,y,z,h)=>pf.box(4.3*_PK,.4,TRACK2+lw+rw+.4,'#5f5d59',x,y,z,0,-h,0))}
     // （地下段兩正線之間不設水泥柱，避免換軌時穿過柱子）
     for(let s=s0;s<s1;s+=20)for(const off of[-8.6,TRACK2+8.6])place(0,s,off,7.1,(x,y,z,h)=>gl.box(3,.2,.3,'#fff2d6',x,y,z,0,-h,0));
     if(Math.abs(s0+CH-UG_END)<CH){/* 隧道出口洞口 */}}
@@ -602,15 +617,15 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
     const gL=new THREE.Mesh(stripGeo(s0,s1,-40,-2.2,-.03,24),M.grass),gR=new THREE.Mesh(stripGeo(s0,s1,TRACK2+2.2,TRACK2+40,-.03,24),M.grass);gL.receiveShadow=gR.receiveShadow=true;g.add(gL,gR);
     if(river){const rs=river.s,w=river.w;const wm=new THREE.Mesh(stripGeo(Math.max(s0,rs-w/2),Math.min(s1,rs+w/2),-260,260,.04,30),M.water);wm.position.y=.02;g.add(wm);
       for(let s=Math.max(s0,rs-w/2-20);s<Math.min(s1,rs+w/2+20);s+=30){place(0,s,TRACK2/2,-4,(x,y,z,h)=>p.box(3,8,TRACK2+8,'#b7b3aa',x,y,z,0,-h,0))}
-      for(let s=Math.max(s0,rs-w/2-20);s<Math.min(s1,rs+w/2+20);s+=3)for(const off of[-2.6,TRACK2+2.6])place(0,s,off,1.3,(x,y,z,h)=>pf.box(3.2,1,.3,'#8e949b',x,y,z,0,-h,0))}
+      for(let s=Math.max(s0,rs-w/2-20);s<Math.min(s1,rs+w/2+20);s+=3)for(const off of[-2.6,TRACK2+2.6])place(0,s,off,1.3,(x,y,z,h)=>pf.box(3.2*_PK,1,.3,'#8e949b',x,y,z,0,-h,0))}
     // 電車線桿、懸臂與接觸線（每 50 公尺）
     const nearSt=s=>ST.some(q=>s>q.s-300&&s<q.s+60);
-    for(let s=Math.ceil(s0/50)*50;s<s1;s+=50){if(nearSt(s)){place(0,s,0,0,(x,y,z,h)=>{const c=Math.cos(h),sn=Math.sin(h),P=(o,yy)=>[x-sn*o,yy,z+c*o];for(const o of[-9.6,TRACK2+9.6]){const[a,b2,cc]=P(o,0);p.box(.5,9.6,.5,'#8a9096',a,4.8,cc,0,-h,0)}
-        const span=TRACK2+19.2,[mx,,mz]=P(TRACK2/2,0);for(const yy of[8.6,9.6])p.box(.14,.14,span,'#8a9096',mx,yy,mz,0,-h,0);for(let k=0;k<12;k++){const o=-9.6+span*(k+.5)/12,[ax,,az]=P(o,0);p.box(.08,1.35,.08,'#8a9096',ax,9.1,az,(k%2?.7:-.7)*c,-h,(k%2?.7:-.7)*sn)}});continue}
+    for(let s=Math.ceil(s0/50)*50;s<s1;s+=50){if(nearSt(s)){const[ga,gb]=exAt(_EXL,s),GL=-Math.max(9.6,ga),GR=TRACK2+Math.max(9.6,gb);_SB=true;place(0,s,0,0,(x,y,z,h)=>{const c=Math.cos(h),sn=Math.sin(h),P=(o,yy)=>[x-sn*o,yy,z+c*o];for(const o of[GL,GR]){const[a,b2,cc]=P(o,0);p.box(.5,9.6,.5,'#8a9096',a,4.8,cc,0,-h,0)}
+        const span=GR-GL,[mx,,mz]=P((GL+GR)/2,0);for(const yy of[8.6,9.6])p.box(.14,.14,span,'#8a9096',mx,yy,mz,0,-h,0);for(let k=0;k<12;k++){const o=GL+span*(k+.5)/12,[ax,,az]=P(o,0);p.box(.08,1.35,.08,'#8a9096',ax,9.1,az,(k%2?.7:-.7)*c,-h,(k%2?.7:-.7)*sn)}});_SB=false;continue}
       place(0,s,-3.2,4.6,(x,y,z,h)=>p.g(cyl(.16,.2,9.2,8),'#7d8389',x,y,z));place(0,s,TRACK2+3.2,4.6,(x,y,z,h)=>p.g(cyl(.16,.2,9.2,8),'#7d8389',x,y,z));
       place(0,s,TRACK2/2,8.6,(x,y,z,h)=>p.box(.18,.18,TRACK2+7,'#7d8389',x,y,z,0,-h,0))}
     // 沿線：圍籬、樹木、房屋（依城鄉程度）
-    for(let s=s0;s<s1;s+=10)for(const off of[-9,TRACK2+9])place(0,s,off,.9,(x,y,z,h)=>pf.box(10,1.8,.08,'#5d6a62',x,y,z,0,-h,0));
+    for(let s=s0;s<s1;s+=10)for(const off of[-9,TRACK2+9])place(0,s,off,.9,(x,y,z,h)=>pf.box(10*_PK,1.8,.08,'#5d6a62',x,y,z,0,-h,0));
     let k=0;const nB=Math.floor(4+u*34),nT=Math.floor(28*(1-u*.6));
     for(let j=0;j<nB;j++){const r1=hash(ci*977+j*13),r2=hash(ci*331+j*7),r3=hash(ci*71+j*29),side=r3<.5?-1:1,off=side<0?-(22+r2*(80+260*(1-u))):TRACK2+22+r2*(80+260*(1-u)),s=s0+r1*CH;if(river&&Math.abs(s-river.s)<river.w/2+30)continue;if(SEAS&&side===SEAS)continue;
       const H=u>.6?12+hash(j+ci*5)*60:6+hash(j+ci*5)*12,W=10+hash(j*3+ci)*22,D=10+hash(j*5+ci)*16,col=['#d9d4c7','#cfc8b8','#e5e1d6','#bdb6a8','#d6d0c0','#c7cfd2'][Math.floor(hash(j+ci*9)*6)];
@@ -631,7 +646,7 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
   // 渡線道岔：岔枕、導曲軌、尖軌、轍叉（岔心）、護軌、轉轍機、轉轍器標誌
   for(const l of SXL){const xa=Math.max(l.a,s0),xb=Math.min(l.b,s1);if(xb<=xa)continue;g.add(new THREE.Mesh(stripGeo(xa,xb,l.lat-1.9,l.lat+1.9,.02,4),M.ballast));for(const r of[-.7175,.7175])g.add(new THREE.Mesh(stripGeo(xa,xb,l.lat+r-.04,l.lat+r+.04,.32,1),M.rail))}
   for(const x of SXO){const xa=Math.max(x.s0,s0),xb=Math.min(x.s0+x.L,s1);if(xb<=xa)continue;const lat=s2=>xoLat(x,s2),lo=Math.min(x.a,x.b),hi=Math.max(x.a,x.b);
-    g.add(new THREE.Mesh(ribGeo(xa,xb,()=>(lo+hi)/2,hi-lo-3.7,.022,4),M.ballast));
+    g.add(new THREE.Mesh(ribGeo(xa,xb,()=>(lo+hi)/2,hi-lo+3.8,.022,4),M.ballast));
     for(let ss=Math.ceil(xa/.6)*.6;ss<xb;ss+=.6){const l=lat(ss),near=Math.abs(l-x.a)<Math.abs(l-x.b)?x.a:x.b,q0=Math.min(l,near)-1.3,q1=Math.max(l,near)+1.3;if(q1-q0>2.7)place(0,ss,(q0+q1)/2,.125,(X,Y,Z,h)=>pf.box(.25,.14,q1-q0,'#8d887f',X,Y,Z,0,-h,0))}
     for(const r of[-.7175,.7175]){g.add(new THREE.Mesh(ribGeo(xa,xb,s2=>lat(s2)+r,.08,.32,1),M.rail));g.add(new THREE.Mesh(ribGeo(xa,xb,s2=>lat(s2)+r,.16,.22,1),M.plate))}}
   for(const x of XO){const xa=Math.max(x.s0,s0),xb=Math.min(x.s0+x.L,s1);if(xb<=xa)continue;const lat=s2=>xoLat(x,s2);
@@ -656,12 +671,12 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
     const UGS=ugAt(st.s),PC=PCFG(i);
     // 島式月台外側的股道與再外側的島式月台
     // 沒有月台的通過線／側線（依股道數補齊）
-    {const K=stTrk(i),ta=Math.max(ua,st.s-330),tb=Math.min(s1,st.s+90);if(tb>ta)for(const[side,nn] of[[-1,K.nL],[1,K.nR]])for(let k=0;k<nn;k++){const tc=trkLat(i,side,k);g.add(new THREE.Mesh(stripGeo(ta,tb,tc-1.9,tc+1.9,.02,4),M.ballast));for(const r of[-.7175,.7175])g.add(new THREE.Mesh(stripGeo(ta,tb,tc+r-.04,tc+r+.04,.32,1),M.rail))}}
-    for(const[side,arr] of[[-1,PC.L],[1,PC.R]])arr.forEach((ty,e)=>{if(ty!=='I')return;const base=side<0?0:TRACK2,tc=base+side*(9.95+e*9.95),ta=Math.max(ua,st.s-330),tb=Math.min(s1,st.s+90);if(tb<=ta)return;
+    {const K=stTrk(i),ta=ua,tb=ub;if(tb>ta)for(const[side,nn] of[[-1,K.nL],[1,K.nR]])for(let k=0;k<nn;k++){const tc=trkLat(i,side,k);g.add(new THREE.Mesh(stripGeo(ta,tb,tc-1.9,tc+1.9,.02,4),M.ballast));for(const r of[-.7175,.7175])g.add(new THREE.Mesh(stripGeo(ta,tb,tc+r-.04,tc+r+.04,.32,1),M.rail))}}
+    for(const[side,arr] of[[-1,PC.L],[1,PC.R]])arr.forEach((ty,e)=>{if(ty!=='I')return;const base=side<0?0:TRACK2,tc=base+side*(9.95+e*9.95),ta=ua,tb=ub;if(tb<=ta)return;
       g.add(new THREE.Mesh(stripGeo(ta,tb,tc-1.9,tc+1.9,.02,4),M.ballast));for(const r of[-.7175,.7175])g.add(new THREE.Mesh(stripGeo(ta,tb,tc+r-.04,tc+r+.04,.32,1),M.rail));
       if(e>0){const ie=base+side*(1.75+e*9.95),oe=base+side*(8.2+e*9.95),lo=Math.min(ie,oe),hi=Math.max(ie,oe);g.add(new THREE.Mesh(stripGeo(ua,ub,lo,hi,1.15,3),M.conc));for(const ed of[lo+.5,hi-.5])g.add(new THREE.Mesh(stripGeo(ua,ub,ed-.25,ed+.25,1.152,.5),M.tact));
-        for(let ss=ua;ss<ub;ss+=4)place(0,ss,(lo+hi)/2,.55,(x,y,z,h)=>pf.box(4.1,1.1,hi-lo,'#8a8781',x,y,z,0,-h,0));
-        if(!UGS){for(let ss=ua;ss<ub;ss+=6)place(0,ss,(lo+hi)/2,5.65,(x,y,z,h)=>{p.box(6.1,.42,hi-lo+.6,'#8f9194',x,5.8,z,0,-h,0)});for(let ss=ua+2;ss<ub;ss+=8)place(0,ss,(lo+hi)/2,0,(x,y,z,h)=>p.g(COLU,'#a3a19d',x,3.9,z).g(COLB,'#3b3d40',x,2.75,z).g(COLL,'#b8a39d',x,1.95,z))}
+        for(let ss=ua;ss<ub;ss+=4)place(0,ss,(lo+hi)/2,.55,(x,y,z,h)=>pf.box(4.1*_PK,1.1,hi-lo,'#8a8781',x,y,z,0,-h,0));
+        if(!UGS){for(let ss=ua;ss<ub;ss+=6)place(0,ss,(lo+hi)/2,5.65,(x,y,z,h)=>{p.box(6.1*_PK,.42,hi-lo+.6,'#8f9194',x,5.8,z,0,-h,0)});for(let ss=ua+2;ss<ub;ss+=8)place(0,ss,(lo+hi)/2,0,(x,y,z,h)=>p.g(COLU,'#a3a19d',x,3.9,z).g(COLB,'#3b3d40',x,2.75,z).g(COLL,'#b8a39d',x,1.95,z))}
         const num=side<0?PC.nL-e:PC.nL+1+e;for(const ss of[st.s-40,st.s-170]){if(ss<ua||ss>ub)continue;place(0,ss,(lo+hi)/2,UGS?3.3:4.35,(x,y,z,h)=>{for(const k of[0,1]){const m=signMesh(platTex(num),1.0,.75);m.position.set(x,y,z);m.rotation.y=-h+Math.PI/2+k*Math.PI;g.add(m)}})}
         const nP=Math.round(6+urban(st.s)*14);for(let q=0;q<nP;q++){const ss=st.s-6-hash(i*53+q*11+e*7)*220;if(ss<ua||ss>ub)continue;place(0,ss,lo+1.2+hash(q*3+i)*(hi-lo-2.4),1.15,(x,y,z,h)=>{const m=new THREE.Mesh(paxGeo(q%6),VC);m.position.set(x,1.15,z);m.rotation.y=-h+hash(q)*6;g.add(m)})}}});
     for(const[o1,o2] of[[-8.2,-1.75],[TRACK2+1.75,TRACK2+8.2]]){const L0=o1<0;if(!(L0?PC.nL:PC.nR))continue;const ISL=(L0?PC.L[0]:PC.R[0])==='I',edge=L0?o2:o1,outerE=L0?o1:o2,sg=L0?-1:1,off=d=>edge+sg*d;// d＝離月台邊緣的距離
@@ -669,13 +684,13 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
       g.add(new THREE.Mesh(stripGeo(ua,ub,Math.min(off(0),off(.45)),Math.max(off(0),off(.45)),1.15,2),M.conc));
       g.add(new THREE.Mesh(stripGeo(ua,ub,Math.min(off(.45),off(.95)),Math.max(off(.45),off(.95)),1.152,.5),M.tact));if(ISL)g.add(new THREE.Mesh(stripGeo(ua,ub,Math.min(outerE-sg*.45,outerE-sg*.95),Math.max(outerE-sg*.45,outerE-sg*.95),1.152,.5),M.tact));
       {const pl=new THREE.Mesh(stripGeo(ua,ub,Math.min(off(.95),outerE),Math.max(off(.95),outerE),1.15,3),UGS?M.conc:M.plat);pl.receiveShadow=true;g.add(pl)}
-      for(let s=ua;s<ub;s+=4)place(0,s,(o1+o2)/2,.55,(x,y,z,h)=>pf.box(4.1,1.1,o2-o1,'#8a8781',x,y,z,0,-h,0));
+      for(let s=ua;s<ub;s+=4)place(0,s,(o1+o2)/2,.55,(x,y,z,h)=>pf.box(4.1*_PK,1.1,o2-o1,'#8a8781',x,y,z,0,-h,0));
       // 藍色地面箭頭標示
       for(let s=st.s-PLN(i)+20;s<st.s;s+=20){if(s<ua||s>ub)continue;place(0,s,off(1.6),1.16,(x,y,z,h)=>{const m=new THREE.Mesh(ARROWG,ARROWM);m.position.set(x,y,z);m.rotation.set(-Math.PI/2,0,-h+(L0?Math.PI/2:-Math.PI/2));g.add(m)})}
       if(!UGS){
         // 磨石子圓柱（上段灰、黑色腰帶、下段粉紅），平頂雨棚、底面深灰、日光燈
         for(let s=ua+2;s<ub;s+=8)place(0,s,off(4.1),0,(x,y,z,h)=>{p.g(COLU,'#a3a19d',x,3.9,z).g(COLB,'#3b3d40',x,2.75,z).g(COLL,'#b8a39d',x,1.95,z)});
-        for(let s=ua;s<ub;s+=6)place(0,s,(off(.2)+outerE)/2,5.65,(x,y,z,h)=>{const wd=Math.abs(outerE-off(.2))+.6;p.box(6.1,.42,wd,'#8f9194',x,5.8,z,0,-h,0);pf.box(6.1,.06,wd-.1,'#2c2f33',x,5.57,z,0,-h,0)});
+        for(let s=ua;s<ub;s+=6)place(0,s,(off(.2)+outerE)/2,5.65,(x,y,z,h)=>{const wd=Math.abs(outerE-off(.2))+.6;p.box(6.1*_PK,.42,wd,'#8f9194',x,5.8,z,0,-h,0);pf.box(6.1*_PK,.06,wd-.1,'#2c2f33',x,5.57,z,0,-h,0)});
         for(let s=ua+4;s<ub;s+=8)place(0,s,off(1.4),5.45,(x,y,z,h)=>gl.box(1.25,.07,.12,'#fffdf2',x,y,z,0,-h,0));
         // 懸掛的藍色車廂號碼圓牌
         for(let c=1;c<=12;c++){const s=st.s-(c-.5)*20;if(s<ua||s>ub)continue;place(0,s,off(.9),4.6,(x,y,z,h)=>{const m=new THREE.Mesh(DISKG,diskMat(c));m.position.set(x,y,z);m.rotation.y=-h+Math.PI/2;g.add(m);const m2=m.clone();m2.rotation.y+=Math.PI;g.add(m2);p.box(.04,.5,.04,'#555',x,5.2,z)})}
@@ -695,12 +710,12 @@ function buildChunk(ci){const s0=ci*CH,s1=Math.min(TRK.L,s0+CH);if(s0>TRK.L)retu
       // 站名牌（立式）
       for(let s=st.s-PLN(i)+50;s<st.s;s+=60){if(s<ua||s>ub)continue;place(0,s,off(2.6),2.85,(x,y,z,h)=>{const m=signMesh(stTex(i),2.4,.66);m.position.set(x,y,z);m.rotation.y=-h+Math.PI/2;g.add(m);const m2=m.clone();m2.rotation.y+=Math.PI;g.add(m2);p.g(cyl(.05,.05,1.6,8),'#888',x,1.95,z)})}
       // 外側欄杆
-      if(!UGS&&!ISL)for(let s=ua;s<ub;s+=3)place(0,s,outerE-sg*.1,1.7,(x,y,z,h)=>pf.box(3,1.1,.06,'#9aa3ab',x,y,z,0,-h,0));
+      if(!UGS&&!ISL)for(let s=ua;s<ub;s+=3)place(0,s,outerE-sg*.1,1.7,(x,y,z,h)=>pf.box(3*_PK,1.1,.06,'#9aa3ab',x,y,z,0,-h,0));
       // 候車旅客
       const n=Math.round((o1<0?22:14)+urban(st.s)*(o1<0?46:30));for(let q=0;q<n;q++){const s=st.s-6-hash(i*97+q*13+(o1<0?0:5))*225;if(s<ua||s>ub)continue;place(0,s,(o1<0?o2-1.4-hash(q+i)*3.6:o1+1.4+hash(q+i)*3.6),1.15,(x,y,z,h)=>{const m=new THREE.Mesh(paxGeo(q%6),VC);m.position.set(x,1.15,z);m.rotation.y=-h+(o1<0?Math.PI/2:-Math.PI/2)+(hash(q*7)-.5);m.castShadow=q%3===0;g.add(m);PAX.push({m,st:i,s,side:o1<0?-1:1})})}}
     // 地面車站：站房與跨線天橋
     if(!ugAt(st.s)&&st.s-150>=s0&&st.s-150<s1){const KB=stTrk(i),BL=Math.max(sideOuter(PCFG(i).L)+4.6*KB.nL,PCFG(i).L.length?0:2),BR=sideOuter(PCFG(i).R)+4.6*KB.nR;place(0,st.s-130,-(Math.max(BL+12.5,24+Math.max(0,PCFG(i).nL-1)*9.95+(PCFG(i).L[0]==='I'?6:0))),0,(x,y,z,h)=>{p.box(70,11,14,'#e4dfd2',x,5.5,z,0,-h,0).box(72,.8,16,'#9b9488',x,11.4,z,0,-h,0).box(30,4.5,.3,'#2e3a44',x-Math.sin(h)*7.05,3,z+Math.cos(h)*7.05,0,-h,0);const m=signMesh(nameTex(i),14,2.6);m.position.set(x-Math.sin(h)*7.3,8,z+Math.cos(h)*7.3);m.rotation.y=-h;g.add(m)});
-      {const FW=Math.max(TRACK2+40,TRACK2+2*Math.max(BL,BR)+14);place(0,st.s-170,TRACK2/2,8,(x,y,z,h)=>{p.box(4,3.2,FW,'#dfe3e6',x,8.6,z,0,-h,0).box(4.2,.4,FW+.4,'#9aa1a8',x,10.4,z,0,-h,0);for(const off of[-5,TRACK2+5])if(off<0?PCFG(i).nL:PCFG(i).nR)place(0,st.s-170,off,0,(x2,y2,z2,h2)=>p.box(4,8.2,2.2,'#cfd4d8',x2,4.1,z2,0,-h2,0))})}}
+      {const LB=Math.max(BL+12.5,24+Math.max(0,PCFG(i).nL-1)*9.95+(PCFG(i).L[0]==='I'?6:0)),xl=-(LB-6),xr=TRACK2+Math.max(BR,PCFG(i).nR?sideOuter(PCFG(i).R):0)+3.9,FW=xr-xl;place(0,st.s-170,(xl+xr)/2,8,(x,y,z,h)=>{p.box(4,3.2,FW,'#dfe3e6',x,8.6,z,0,-h,0).box(4.2,.4,FW+.4,'#9aa1a8',x,10.4,z,0,-h,0)});place(0,st.s-170,xr-1.2,0,(x2,y2,z2,h2)=>p.box(4,8.2,2.2,'#cfd4d8',x2,4.1,z2,0,-h2,0));for(const off of[-5,TRACK2+5])if(off<0?PCFG(i).nL:PCFG(i).nR)place(0,st.s-170,off,0,(x2,y2,z2,h2)=>p.box(4,8.2,2.2,'#cfd4d8',x2,4.1,z2,0,-h2,0))}}
     // 停車位置標（列車前端應停的位置）
     if(st.s>=s0&&st.s<s1)place(0,st.s,-2.75,1.05,(x,y,z,h)=>{const m=signMesh(STOPTEX,.6,.9);m.position.set(x,y,z);m.rotation.y=-h-Math.PI/2;g.add(m);p.g(cyl(.05,.05,1.2,6),'#ddd',x,.9,z)})}
   _SB=false;
@@ -919,8 +934,10 @@ const XOL=95,XO=[];for(const st of ST){for(const[s0,a,b] of[[st.s-470,0,TRACK2],
 // ===== 待避線道岔：有島式月台外側股道的車站，進站端與出站端各一組，把待避線接回正線 =====
 const SXO=[],SXL=[];const sideTracks=(i,side)=>{const PC=PCFG(i),arr=side<0?PC.L:PC.R,base=side<0?0:TRACK2,out=[];arr.forEach((ty,e)=>{if(ty==='I')out.push(base+side*(9.95+e*9.95))});const K=stTrk(i),n=side<0?K.nL:K.nR;for(let k=0;k<n;k++)out.push(trkLat(i,side,k));return out};
 const sxReach=i=>Math.max(sideTracks(i,-1).length,sideTracks(i,1).length);
-for(let i=0;i<ST.length;i++){const st=ST[i];for(const side of[-1,1]){const base=side<0?0:TRACK2,tl=sideTracks(i,side);let prev=base;tl.forEach((lat,k)=>{const e0=st.s-PLN(i)-110-k*100,e1=st.s+20+k*100;if(e0<300||e1+XOL>TRK.L-300){prev=lat;return}SXO.push({s0:e0,L:XOL,a:prev,b:lat,st:st.n,i,side,k,ent:1},{s0:e1,L:XOL,a:lat,b:prev,st:st.n,i,side,k,ent:0});
-  SXL.push({a:e0+XOL,b:st.s-330,lat},{a:st.s+90,b:e1,lat});prev=lat})}}
+for(let i=0;i<ST.length;i++){const st=ST[i];for(const side of[-1,1]){const base=side<0?0:TRACK2,tl=sideTracks(i,side);let prev=base;tl.forEach((lat,k)=>{const j=tl.length-1-k,e0=st.s-PLN(i)-110-j*110,e1=st.s+20+j*110;if(e0<300||e1+XOL>TRK.L-300){prev=lat;return}SXO.push({s0:e0,L:XOL,a:prev,b:lat,st:st.n,i,side,k,ent:1},{s0:e1,L:XOL,a:lat,b:prev,st:st.n,i,side,k,ent:0});
+  SXL.push({a:e0+XOL,b:st.s-PLN(i),lat},{a:st.s+15,b:e1,lat});prev=lat})}}
+{const EXT=[];for(let i=0;i<ST.length;i++){let lo=Infinity,hi=-Infinity;for(const x of SXO)if(x.i===i){lo=Math.min(lo,x.s0);hi=Math.max(hi,x.s0+x.L)}if(lo<hi)EXT.push([lo-40,hi+40])}
+  const nt=[];for(const t of TUNR){let segs=[[t[0],t[1]]];for(const[p0,q0] of EXT){const nx=[];for(const[p,q] of segs){if(q0<p||p0>q){nx.push([p,q]);continue}if(p0>p)nx.push([p,p0]);if(q0<q)nx.push([q0,q])}segs=nx}for(const[p,q] of segs)if(q-p>=40)nt.push([p,q,t[2]])}TUNR.length=0;TUNR.push(...nt)}
 const sxoFor=(i,side)=>[SXO.find(x=>x.i===i&&x.side===side&&x.k===0&&x.ent),SXO.find(x=>x.i===i&&x.side===side&&x.k===0&&!x.ent)];
 const xoLat=(x,s)=>{const t=Math.max(0,Math.min(1,(s-x.s0)/x.L));return x.a+(x.b-x.a)*t*t*(3-2*t)};
 const xoAt=(x,lat)=>{let lo=x.s0,hi=x.s0+x.L;const up=x.b>x.a;for(let k=0;k<30;k++){const m=(lo+hi)/2;((xoLat(x,m)<lat)===up)?lo=m:hi=m}return(lo+hi)/2};
@@ -928,20 +945,41 @@ const xoAt=(x,lat)=>{let lo=x.s0,hi=x.s0+x.L;const up=x.b>x.a;for(let k=0;k<30;k
 let YARD=null,YG=null,YGS=[];
 // 台鐵實際的機務段／調車場（依台鐵組織規程與監察院調查報告所列各機務段所在地）
 const DEPOTS=[['七堵','七堵調車場・七堵機務段（全台最大調車場）'],['樹林','樹林調車場・臺北機務段'],['富岡','富岡車輛基地（臺北機廠）'],['新竹','新竹機務段'],['彰化','彰化機務段（扇形車庫）'],['嘉義','嘉義機務分段'],['潮州','潮州車輛基地・高雄機務段'],['花蓮','花蓮機務段'],['台東','臺東機務段'],['宜蘭','宜蘭機務分段']];
-let DEPOTX=[];function buildDepots(){for(const g of YGS)scene.remove(g);YGS=[];DEPOTX=[];for(const[n,lab] of DEPOTS){const i=ST.findIndex(x=>x.n===n);if(i<0)continue;const s0=ST[i].s+700;const g=buildYard(s0);if(g)YGS.push(g);DEPOTX.push({n,lab,s:s0,told:false})}}
+let DEPOTX=[];function buildDepots(){for(const g of YGS)scene.remove(g);YGS=[];DEPOTX=[];for(const[n,lab] of DEPOTS){const i=ST.findIndex(x=>x.n===n);if(i<0)continue;const s0=ST[i].s+820;const g=buildYard(s0);if(g)YGS.push(g);DEPOTX.push({n,lab,s:s0,told:false})}}
 function depotTick(){for(const d of DEPOTX){if(!d.told&&tr.s>d.s-300&&tr.s<d.s+400){d.told=true;toast(`左側：${d.lab}`,`${d.n}站旁的台鐵車輛基地`,4500)}}}
 // 調車場：側線、停放的列車、檢修庫、出庫道岔
-function buildYard(s0){if(ugAt(s0)||ugAt(s0+600)||elvAt(s0)>0||elvAt(s0+600)>0||s0+600>TRK.L||s0<300)return null;YG=new THREE.Group();const p=Parts(),pf=Parts(1);
-  for(const off of[-6.5,-11,-15.5,-20]){const a=s0-260,b=s0+(off===-6.5?520:420);YG.add(new THREE.Mesh(stripGeo(a,b,off-1.9,off+1.9,.02,4),M.ballast));for(const r of[-.7175,.7175])YG.add(new THREE.Mesh(stripGeo(a,b,off+r-.04,off+r+.04,.32,1),M.rail));for(let s=a;s<b;s+=.7)place(0,s,off,.12,(x,y,z,h)=>pf.box(.24,.16,2.4,'#6a6660',x,y,z,0,-h,0))}
-  YG.add(new THREE.Mesh(ribGeo(s0+430,s0+530,s=>-6.5*(1-(t=>t*t*(3-2*t))((s-s0-430)/100)),.08,.32,1),M.rail));YG.add(new THREE.Mesh(ribGeo(s0+430,s0+530,s=>-6.5*(1-(t=>t*t*(3-2*t))((s-s0-430)/100))+1.435,.08,.32,1),M.rail));
-  for(let s=s0-200;s<s0+60;s+=10)place(0,s,-15.5,0,(x,y,z,h)=>{p.box(10.2,.5,13,'#7d8790',x,8.2,z+Math.cos(h)*2.25,0,-h,0);for(const o of[-6.2,6.2])p.box(.5,8,.5,'#8b8f93',x-Math.sin(h)*o*0,4,z+Math.cos(h)*(2.25+o),0,-h,0)});
+function buildYard(s0){if(ugAt(s0-420)||ugAt(s0+600)||elvAt(s0-420)>0||elvAt(s0+600)>0||s0+600>TRK.L||s0<600)return null;YG=new THREE.Group();const p=Parts(),pf=Parts(1),_sv=[_SB,_TK,_PK];_SB=true;_TK=[];_PK=PKat(s0-200,s0+60);
+  // 調車場股道：兩端都以斜向的梯形道岔群接回本線（不再有懸空、沒接上的股道）
+  const N0=s0-420,N1=s0-270,F0=s0+380,F1=s0+470,dN=s=>-20*Math.max(0,Math.min(1,(s-N0)/(N1-N0))),dF=s=>-20+13.5*Math.max(0,Math.min(1,(s-F0)/(F1-F0)));
+  const trk=(a,b,fn)=>{YG.add(new THREE.Mesh(ribGeo(a,b,fn,3.8,.02,4),M.ballast));for(const r of[-.7175,.7175])YG.add(new THREE.Mesh(ribGeo(a,b,s=>fn(s)+r,.08,.32,1),M.rail));for(let s=a;s<b;s+=.7){const l=fn(s);place(0,s,l,.12,(x,y,z,h)=>pf.box(.24,.16,2.4,'#6a6660',x,y,z,0,-h,0))}};
+  for(const off of[-6.5,-11,-15.5,-20]){const a=N0+(N1-N0)*(-off/20),b=off===-6.5?s0+520:F0+(F1-F0)*((off+20)/13.5);trk(a,b,()=>off)}
+  trk(N0,N1,dN);trk(F0,F1,dF);trk(s0+430,s0+530,s=>-6.5*(1-(t=>t*t*(3-2*t))((s-s0-430)/100)));
+  for(let s=s0-200;s<s0+60;s+=10)place(0,s,-15.5,0,(x,y,z,h)=>{p.box(10.2*_PK,.5,13,'#7d8790',x,8.2,z+Math.cos(h)*2.25,0,-h,0);for(const o of[-6.2,6.2])p.box(.5,8,.5,'#8b8f93',x-Math.sin(h)*o*0,4,z+Math.cos(h)*(2.25+o),0,-h,0)});
   place(0,s0-205,-15.5,0,(x,y,z,h)=>p.box(.6,8.4,13,'#b9bec2',x,4.2,z+Math.cos(h)*2.25,0,-h,0));
   for(let s=s0-240;s<s0+420;s+=60)place(0,s,-23.5,0,(x,y,z,h)=>p.g(cyl(.12,.15,12,8),'#8b8f93',x,6,z).box(1.2,.3,.6,'#e8eef2',x,12,z,0,-h,0));
-  YG.add(new THREE.Mesh(p.build(),VC),new THREE.Mesh(pf.build(),VC));for(const[off,ss] of[[-11,s0+300],[-20,s0+330]]){const G=trainCars(TRAIN.EMU3000);poseTrain(G,ss,off,1);YG.add(G)}scene.add(YG);return YG}
+  YG.add(new THREE.Mesh(p.build(),VC),new THREE.Mesh(pf.build(),VC));for(const[off,ss] of[[-11,s0+300],[-20,s0+330]]){const G=trainCars(TRAIN.EMU3000);poseTrain(G,ss,off,1);YG.add(G)}[_SB,_TK,_PK]=_sv;scene.add(YG);return YG}
 let LANEX=[],LBASE=0;function latAt(s){let v=LBASE;for(const t of LANEX){if(s<=t.s0)break;v=s>=t.s1?t.b:xoLat(t.x,s)}return v}
-function laneTo(lane){const pend=LANEX.find(t=>t.s0>tr.s);if(pend){if((pend.b===TRACK2)!==(lane===1)){LANEX=LANEX.filter(t=>t!==pend);tr.lane=pend.a===TRACK2?1:0;toast('已取消換軌，道岔恢復直行');if(ac)try{beep(440,.08,.08)}catch(e){}}return}
+// 駛入待避線／側線：在本線往外側按一次扳道岔進入，出站道岔自動接回本線；在待避線裡再往外按，可以再往外一股
+function sidingOcc(x){if(WAIT.some(w=>w.i===x.i&&Math.abs(w.lat-x.b)<1))return '有列車停在這股待避線上';if(leader&&!leader.gone&&leader.sx&&leader.sx[0].i===x.i&&leader.sx[0].side===x.side&&x.b===leader.sx[0].b&&leader.s<leader.sx[1].s0+leader.sx[1].L+5)return '區間車正在使用這股待避線';return ''}
+function sidingTo(side){const my=latAt(tr.s),route=LANEX.filter(t=>t.sid);let x=null;
+  if(route.length){const sid=route[0].sid,last=route.filter(t=>t.ent).reduce((a,t)=>t.x.k>a.x.k?t:a);x=SXO.find(y=>y.i===last.x.i&&y.side===side&&y.ent&&y.k===last.x.k+1&&y.s0>tr.s+2);if(!x){toast('外側沒有可以再進入的股道');return true}}
+  else x=SXO.filter(y=>y.side===side&&y.ent&&y.k===0&&y.a===(side<0?0:TRACK2)&&y.s0>tr.s+2&&y.s0-tr.s<2500).sort((a,b)=>a.s0-b.s0)[0];
+  if(!x)return false;
+  const occ=sidingOcc(x);if(occ){toast(`${x.st}站：${occ}`,'道岔維持直行，無法進入');return true}
+  const ex=SXO.find(y=>y.i===x.i&&y.side===side&&y.k===x.k&&!y.ent);if(!ex)return false;
+  const keep=[];for(const t of LANEX){if(t.s1<tr.s-(T?T.len:300)-60&&!t.sid)LBASE=t.b;else keep.push(t)}LANEX=keep;const sid=x.i+'|'+side;
+  LANEX.push({s0:x.s0,s1:x.s0+x.L,a:x.a,b:x.b,x,sid,ent:1},{s0:ex.s0,s1:ex.s0+ex.L,a:ex.a,b:ex.b,x:ex,sid,ent:0});LANEX.sort((a,b)=>a.s0-b.s0);
+  const PC=PCFG(x.i),arr=side<0?PC.L:PC.R,isl=x.k<arr.length&&arr[x.k]==='I';
+  toast(`已扳動${x.st}站道岔：${Math.round(x.s0-tr.s)} 公尺後進入${side<0?'左':'右'}側${route.length?'更外側的股道':'待避線'}`,(isl?'這股道旁邊有島式月台，可以停車開門':'這是沒有月台的側線')+'；出站道岔會自動接回本線，限速 60',6000);if(ac)try{beep(660,.08,.08)}catch(e){}return true}
+function laneTo(lane){const side=lane?1:-1,cur0=tr.lane||0;{const gone=sid=>LANEX.filter(u=>u.sid===sid).every(u=>u.s1<tr.s-(T?T.len:300)-60);LANEX=LANEX.filter(t=>!(t.sid&&gone(t.sid)))}const route=LANEX.filter(t=>t.sid);
+  if(route.length){const my=latAt(tr.s),out=route[0].x.side,started=tr.s>route[0].s0-1;
+    if(side===out){sidingTo(side);return}
+    if(!started){LANEX=LANEX.filter(t=>!t.sid);toast('已取消進入待避線，道岔恢復直行');if(ac)try{beep(440,.08,.08)}catch(e){}return}
+    if(tr.s<route[route.length-1].s1){toast('列車在待避線上','出站道岔會自動接回本線');return}}
+  if(lane===cur0&&!LANEX.some(t=>t.s0>tr.s&&!t.sid)){if(sidingTo(side))return;toast(side<0?'左側已經是最外側的軌道':'右側已經是最外側的軌道','前方沒有可以進入的待避線');return}
+  const pend=LANEX.find(t=>t.s0>tr.s&&!t.sid);if(pend){if((pend.b===TRACK2)!==(lane===1)){LANEX=LANEX.filter(t=>t!==pend);tr.lane=pend.a===TRACK2?1:0;toast('已取消換軌，道岔恢復直行');if(ac)try{beep(440,.08,.08)}catch(e){}}return}
   const cur=tr.lane||0;if(lane===cur)return;const a=cur?TRACK2:0,b=lane?TRACK2:0,x=XO.find(x=>x.a===a&&x.b===b&&x.s0>tr.s+2);if(!x){toast('前方沒有可以換軌的道岔');return}
-  const keep=[];for(const t of LANEX){if(t.s1<tr.s-(T?T.len:300)-60)LBASE=t.b;else keep.push(t)}LANEX=keep;LANEX.push({s0:x.s0,s1:x.s0+x.L,a,b,x});tr.lane=lane;
+  const keep=[];for(const t of LANEX){if(t.s1<tr.s-(T?T.len:300)-60)LBASE=t.sid?LBASE:t.b;else keep.push(t)}LANEX=keep;LANEX.push({s0:x.s0,s1:x.s0+x.L,a,b,x});LANEX.sort((p,q)=>p.s0-q.s0);tr.lane=lane;
   toast(`已扳動${x.st}站道岔：${Math.round(x.s0-tr.s)} 公尺後換到${lane?'右側軌道（對向線）':'左側軌道（本線）'}，限速 60`);if(ac)try{beep(660,.08,.08)}catch(e){}}
 // 尖軌與轉轍器標誌的動作
 let XOM=[];function xoTick(dt){for(const x of XO){const on=LANEX.some(t=>t.x===x&&tr.s<t.s1+(T?T.len:200)+40)?1:0;x.p+=Math.sign(on-x.p)*Math.min(Math.abs(on-x.p),dt/1.6)}
@@ -1064,7 +1102,8 @@ function doorBtn(){const k=tr.stopIdx,sch=SCH[k];if(!sch)return;const st=ST[sch.
   if(tr.doors){// 關門
     if(tr.doorT<8)return toast('旅客還在上下車','請稍候再關門');tr.doors=false;tr.closeT=1.6;for(let k=0;k<6;k++)setTimeout(()=>beep(1046,.16,.12),k*260);setTimeout(()=>doorSnd(false),1600);toast('關門','確認號誌後發車');$('bDoor').textContent='開門';$('bDoor').classList.remove('on');if(k===STOPS.length-1)finish();return}
   if(tr.v>.05)return toast('列車還沒停妥','完全停止後才能開門');const err=tr.s-st.s;if(Math.abs(err)>10)return toast(`停車位置差 ${Math.abs(err).toFixed(1)} 公尺`,err>0?'超過停車位置：只能聯絡調度，這裡請倒車不了，往下一站開':'還沒到停車位置，慢慢往前對準');
-  if(tr.ran)return;const onR=latAt(tr.s)>2,pk=PLAT(sch.i);tr.dside=onR?1:-1;if((onR?2:1)!==pk)penal(`${st.n} 站停錯月台（應停${platTxt(pk,sch.i)}）`,8);tr.doors=true;tr.doorT=0;tr.ran=true;tr.closeT=0;chime();doorSnd(true);{const PCd=PCFG(sch.i);if(tr.dside<0?PCd.nL:PCd.nR){paxAlight(sch.i,tr.dside);paxBoard(sch.i,tr.dside)}}$('bDoor').textContent='關門';$('bDoor').classList.add('on');
+  if(tr.ran)return;const myL=latAt(tr.s),inSd=myL<-2||myL>TRACK2+2;if(inSd){const sd=myL<0?-1:1,PCs=PCFG(sch.i),arr=sd<0?PCs.L:PCs.R,k=Math.round((sd<0?-myL:myL-TRACK2)/9.95)-1;if(!(k>=0&&arr[k]==='I'&&Math.abs((sd<0?-myL:myL-TRACK2)-9.95*(k+1))<1))return toast('這股道旁邊沒有月台','側線不能開門，請開回本線再停靠');}
+  const onR=inSd?myL<0:myL>2,pk=PLAT(sch.i);tr.dside=onR?1:-1;if(!inSd&&(onR?2:1)!==pk)penal(`${st.n} 站停錯月台（應停${platTxt(pk,sch.i)}）`,8);tr.doors=true;tr.doorT=0;tr.ran=true;tr.closeT=0;chime();doorSnd(true);{const PCd=PCFG(sch.i);if(inSd||(tr.dside<0?PCd.nL:PCd.nR)){paxAlight(sch.i,tr.dside);paxBoard(sch.i,tr.dside)}}$('bDoor').textContent='關門';$('bDoor').classList.add('on');
   const delay=Math.round(clock-(sch.arr??sch.dep));let pts=0;const ae=Math.abs(err);const sp=ae<.5?10:ae<1?9:ae<2?7:ae<4?5:ae<7?3:1;const tp=k===0?10:Math.abs(delay)<=15?10:Math.abs(delay)<=45?8:Math.abs(delay)<=90?5:Math.abs(delay)<=180?3:0;pts=sp+tp;
   REC.push({n:st.n,err,delay:k===0?0:delay,pts});toast(`${st.n} 站　停車誤差 ${err>=0?'+':''}${err.toFixed(2)} m`,k===0?'旅客上車中':`${delay>0?'晚':'早'}${Math.abs(delay)} 秒・得分 ${pts}／20`);
   if(k>0)say(`${st.n}到了，${st.n}到了。`);if(k===STOPS.length-1){toast('終點站到了','辛苦了！',4000);setTimeout(finish,3500)}}
@@ -1091,7 +1130,7 @@ function initLeader(){// 你開快車時，前方有一班每站停的區間車�
 // 區間車進待避線：在待避站經道岔進入外側股道，等後方列車從正線通過後再駛回正線
 function leaderLat(s){const L=leader;if(!L||!L.sx)return 0;const[a,b]=L.sx;if(s<=a.s0)return a.a;if(s<a.s0+a.L)return xoLat(a,s);if(s<=b.s0)return a.b;if(s<b.s0+b.L)return xoLat(b,s);return b.b}
 const leaderOnSide=()=>{const L=leader;return !!(L&&!L.gone&&L.sx&&L.s-L.len>=L.sx[0].s0+L.sx[0].L-2&&L.s<=L.sx[1].s0+1)};
-function leaderStep(dt){const L=leader;if(!L||L.gone)return;if(clock<L.t0)return;const tgt=L.stops[L.stopK-1];if(L.local&&!L.passed&&!L.sxDone&&tgt!=null){const si=L.stopI[L.stopK-1],q=sxoFor(si,-1);if(q[0]&&q[1]&&(!L.sx||L.sx[0]!==q[0])&&L.s<q[0].s0-5&&q[0].s0-L.s<900&&L.s-tr.s<5200&&L.s>tr.s){L.sx=q;L.sxSt=si}}if(L.hold)return;if(L.dwell>0){L.dwell-=dt;return}if(L.behind&&L.s>tr.s-T.len-400&&latAt(tr.s)<1){L.v=0;return}
+function leaderStep(dt){const L=leader;if(!L||L.gone)return;if(clock<L.t0)return;const tgt=L.stops[L.stopK-1];if(L.local&&!L.passed&&!L.sxDone&&tgt!=null){const si=L.stopI[L.stopK-1],q=sxoFor(si,-1);if(q[0]&&q[1]&&(!L.sx||L.sx[0]!==q[0])&&!LANEX.some(t=>t.sid&&t.x===q[0])&&L.s<q[0].s0-5&&q[0].s0-L.s<900&&L.s-tr.s<5200&&L.s>tr.s){L.sx=q;L.sxSt=si}}if(L.hold)return;if(L.dwell>0){L.dwell-=dt;return}if(L.behind&&L.s>tr.s-T.len-400&&latAt(tr.s)<1){L.v=0;return}
   const vl=Math.min(L.vmax,limAt(L.s,T))/3.6;let vt=vl;if(tgt!=null){const d=tgt-L.s;vt=Math.min(vl,Math.sqrt(Math.max(0,2*.8*d)))}if(L.v<vt)L.v=Math.min(vt,L.v+.8*dt);else L.v=Math.max(vt,L.v-1*dt);L.s+=L.v*dt;
   if(tgt!=null&&L.s>=tgt-.5){L.s=tgt;L.v=0;L.dwell=L.local?25:40;L.atSt=L.stopI[L.stopK-1];L.stopK++}else if(L.v>1)L.atSt=null;if(L.s>ST[B].s+3000)L.gone=true}
 function updSignals(){// 閉塞：前行列車所在區間的號誌為紅，前一架為黃
@@ -1107,7 +1146,7 @@ function nextSig(){for(const sg of SIG)if(sg.s>tr.s+.5)return sg;return null}
 let WAIT=[];const WAITT=['EMU900','EMU800','EMU500','EMU900','E1000','EMU3000'];
 function waitTick(){const keep=[];for(const w of WAIT){if(tr.s>w.s+900||tr.s<w.s-4500){scene.remove(w.G)}else keep.push(w)}WAIT=keep;if(WAIT.length>=3)return;
   for(let i=0;i<ST.length;i++){const st=ST[i];if(st.s<tr.s+400||st.s>tr.s+3800)continue;if(WAIT.some(w=>w.i===i))continue;const PC=PCFG(i),cL=PC.L.includes('I'),cR=PC.R.includes('I');if(!cL&&!cR)continue;
-    const r=hash(i*17+(parseInt(TRNO)||7)*3);if(r>.6)continue;let side=cL&&cR?(r<.3?-1:1):cL?-1:1;if(side<0&&leader&&leader.local&&!leader.passed&&!leader.gone){if(!cR)continue;side=1}const lat=side<0?-(9.95+PC.L.indexOf('I')*9.95):TRACK2+9.95+PC.R.indexOf('I')*9.95,TT=TRAIN[WAITT[Math.floor(r*97)%WAITT.length]],G=trainCars(TT);
+    const r=hash(i*17+(parseInt(TRNO)||7)*3);if(r>.6)continue;let side=cL&&cR?(r<.3?-1:1):cL?-1:1;if(side<0&&leader&&leader.local&&!leader.passed&&!leader.gone){if(!cR)continue;side=1}const lat=side<0?-(9.95+PC.L.indexOf('I')*9.95):TRACK2+9.95+PC.R.indexOf('I')*9.95,TT=TRAIN[WAITT[Math.floor(r*97)%WAITT.length]];if(LANEX.some(t=>t.sid&&t.x.i===i&&Math.abs(t.x.b-lat)<1))continue;const G=trainCars(TT);
     const fr=st.s-6-Math.max(0,(250-TT.len)*.3);poseTrain(G,fr,lat,1);scene.add(G);WAIT.push({i,s:st.s,G,lat,s0:fr,len:TT.len});if(WAIT.length>=3)break}}
 function oppoTick(dt){waitTick();if(latAt(tr.s)>1){for(const o of oppo)scene.remove(o.G);oppo=[];return}if(Math.random()<dt/40&&oppo.length<3&&!oppo.some(o=>o.s>tr.s+1800)){const OT=['EMU3000','EMU900','EMU800','EMU500','TEMU1000','TEMU2000','E1000'],TT=TRAIN[OT[Math.random()*OT.length|0]],G=trainCars(TT);scene.add(G);oppo.push({G,s:tr.s+2600+Math.random()*1200,v:(70+Math.random()*40)/3.6,TT})}
   for(const o of oppo){o.s-=o.v*dt;poseTrain(o.G,o.s,TRACK2,-1);if(o.s<tr.s-1400-o.TT.len){scene.remove(o.G);o.dead=1}}oppo=oppo.filter(o=>!o.dead)}
@@ -1135,7 +1174,7 @@ function atpTick(dt){const kmh=tr.v*3.6,lim=limAt(tr.s,T),ns=latAt(tr.s)>2||(lea
 /* ================= 主迴圈 ================= */
 let last=performance.now(),acc=0;
 const PR0=Math.min(devicePixelRatio||1,2);let PR=PR0,FT=16,FTt=0;function adaptRes(ms){FT=FT*.95+ms*.05;FTt+=ms;if(FTt<2500)return;FTt=0;if(FT>26&&PR>.75){PR=Math.max(.75,PR-.25);renderer.setPixelRatio(PR)}else if(FT<14&&PR<PR0){PR=Math.min(PR0,PR+.25);renderer.setPixelRatio(PR)}}
-function loop(now){if(window.__MODELVIEW){requestAnimationFrame(loop);return}let dtR=Math.min(.1,(now-last)/1000);adaptRes(Math.min(100,now-last));last=now;if(running){let dt=dtR*TS;while(dt>0){const h=Math.min(.05,dt);step(h);dt-=h}}render();requestAnimationFrame(loop)}
+let _RUNC=null;function loop(now){if(running!==_RUNC){_RUNC=running;document.body.classList.toggle('running',!!running)}if(window.__MODELVIEW){requestAnimationFrame(loop);return}let dtR=Math.min(.1,(now-last)/1000);adaptRes(Math.min(100,now-last));last=now;if(running){let dt=dtR*TS;while(dt>0){const h=Math.min(.05,dt);step(h);dt-=h}}render();requestAnimationFrame(loop)}
 function crashEnd(kind){if(tr.done)return;tr.done=true;running=false;tr.v=0;try{beep(120,.6,.3)}catch(e){}let ni=0;for(let i=0;i<ST.length;i++)if(Math.abs(ST[i].s-tr.s)<Math.abs(ST[ni].s-tr.s))ni=i;
   $('endT').textContent='列車衝撞';$('endS').textContent='';$('endP').textContent=`在${ST[ni].n}站附近${kind}。請注意前方號誌與 ATP 允許速度，紅燈前要停車，前方有列車時保持距離。`;$('endR').innerHTML='';$('ovEnd').hidden=false}
 function collideTick(){if(tr.done||tr.derail||!running)return;const my=latAt(tr.s);
@@ -1402,6 +1441,15 @@ if(window.__MODELVIEW){document.querySelectorAll('.ov,#ovStart,#ovEnd,#hud,.hud'
   window.__mv={setV,V};
   (function mv(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=48;camera.updateProjectionMatrix();camera.position.copy(pos);camera.lookAt(tgt);renderer.render(MS,camera);requestAnimationFrame(mv)})()}
 })();
+</script>
+<script>
+/* 手機橫向：全螢幕並鎖定橫向（Android Chrome 支援）；iPhone 不支援鎖定，提示關閉直向鎖定後把手機轉橫 */
+(()=>{const goLand=async()=>{try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'})}catch(e){}
+  let ok=false;try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');ok=true}}catch(e){}
+  if(!ok&&matchMedia('(orientation:portrait)').matches)alert('請先關閉手機的「直向鎖定」，再把手機轉成橫向即可橫著玩。');setTimeout(()=>dispatchEvent(new Event('resize')),400)};
+  const b=document.getElementById('bLand'),g=document.getElementById('landGo'),x=document.getElementById('landX'),pill=document.getElementById('landPill');
+  if(b)b.onclick=goLand;if(g)g.onclick=goLand;if(x)x.onclick=()=>{pill.style.setProperty('display','none','important')};
+  const fix=()=>{setTimeout(()=>dispatchEvent(new Event('resize')),250);setTimeout(()=>dispatchEvent(new Event('resize')),700)};addEventListener('orientationchange',fix);if(screen.orientation)screen.orientation.addEventListener('change',fix)})();
 </script>
 <script>/* 新版本提醒：遊戲網站有更新時，提示玩家重開遊戲 */
 (()=>{if(!/github\.io$/.test(location.hostname))return;const cur=(document.documentElement.outerHTML.match(/<!-- build ([^>]*?) -->/)||[])[1];if(!cur)return;
