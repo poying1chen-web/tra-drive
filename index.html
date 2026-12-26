@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-26 bugfix -->
+<!-- build 2026-12-26 bugfix2 -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,10 +170,10 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
 <div id="mtBar" role="status">系統維護中（每週五 21:00–22:00），遊戲可能暫時不穩定或無法更新</div>
 <div id="anWrap" role="dialog" aria-modal="true" aria-labelledby="anTitle"><div id="anBox">
   <h3 id="anTitle">公告</h3>
+  <div class="an-item an-geo"><div class="an-t">🛠 BUG 修正（12/26 14:55 已修復）</div>
+  <ul><li>地下段兩條正線之間不再有水泥柱，換軌不會穿過柱子</li><li>待避線與正線以道岔相連，區間車會駛入待避線讓自強號從本線超越</li><li>追上前方列車時會發生衝撞，不能再直接穿越區間車</li><li>修正部分車站站房、天橋蓋在股道上的問題</li><li>下車旅客只會走在月台上，不會跑到鐵軌</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">🗺️ 全台地理環境更新（12/25 維護後上線）</div>
   <ul><li>車窗外依真實數值地形顯示全台山脈、丘陵、平原與海岸，看得到 20 公里外的中央山脈</li><li>新增約 80 處山岳隧道（竹子嶺、三義、中央隧道、新清水等），洞口與山體依實際位置配置</li><li>修正列車穿過山體的問題</li></ul></div>
-  <div class="an-item an-geo"><div class="an-t">🛠 BUG 修正（依玩家回報）</div>
-  <ul><li>地下段兩條正線之間不再有水泥柱，換軌不會穿過柱子</li><li>待避線與正線以道岔相連，區間車會駛入待避線讓自強號從本線超越</li><li>追上前方列車時會發生衝撞，不能再直接穿越區間車</li><li>修正部分車站站房、天橋蓋在股道上的問題</li><li>下車旅客只會走在月台上，不會跑到鐵軌</li></ul></div>
   <div class="an-item an-geo"><div class="an-t">💬 玩家意見更新（12/25 維護後上線）</div>
   <ul><li>增加待避列車：有島式月台的車站，副線上會停著等待待避的列車</li><li>新增 EMU800、EMU500 區間車，可選台鐵官方時刻表班次（EMU800：中部山線、海線、宜蘭；EMU500：南部、花東），交會列車改為多種車型隨機出現且班次更密</li><li>高架車站（如台中）的島式月台與副線改為同高度配置，大站月台更完整</li><li>二等站以上 58 個車站依臺鐵官方車站等級加長月台，月台資訊顯示車站等級</li><li>二等站以上車站依實際軌道配置補齊股道，沒有月台的通過線、側線也畫出來（例：七堵 8 股道、台東 9 股道）</li><li>高架與地下化區段依 2026 年現況：屏東到潮州全段高架、汐科站高架；台北、高雄地下化，台南鐵路地下化（10 月通車）</li></ul></div>
   <div class="an-item an-ny"><div class="an-t">🎆 跨年活動更新（12/20 – 1/3）</div>
