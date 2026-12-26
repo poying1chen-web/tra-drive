@@ -1228,7 +1228,7 @@ function countPlay(){if(!ONSITE)return;plHit('plays');plHit('plays-'+plDay());tr
   const W=$('anWrap'),B=$('anBtn'),K='tra_notice_fb1';try{if(!localStorage.getItem(K))B.classList.add('new')}catch(e){}
   const open=()=>{W.classList.add('on');B.classList.remove('new');try{localStorage.setItem(K,'1')}catch(e){}setTimeout(()=>$('anClose').focus(),50)},close=()=>W.classList.remove('on');
   B.onclick=open;$('anClose').onclick=close;W.addEventListener('click',e=>{if(e.target===W)close()});W.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});
-  const inMt=()=>{try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date());const wd=f.find(x=>x.type==='weekday').value,h=+f.find(x=>x.type==='hour').value%24;return wd==='Fri'&&h===21}catch(e){return false}};
+  const inMt=()=>{try{const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short',hour:'2-digit',hour12:false}).formatToParts(new Date());const wd=f.find(x=>x.type==='weekday').value,h=+f.find(x=>x.type==='hour').value%24;const nw=Date.now();if(nw>=Date.parse('2026-12-26T06:50:00Z')&&nw<Date.parse('2026-12-26T06:55:00Z'))return true;return wd==='Fri'&&h===21}catch(e){return false}};
   let mtShown=false;const NOMT=/[?&]nomt=1/.test(location.search);const tick=()=>{const m=!NOMT&&(inMt()||/[?&]mt=1/.test(location.search));if(m){try{running=false}catch(e){}}$('mtBar').classList.remove('on');if(m&&!mtShown){mtShown=true;$('mtOv').classList.add('on');try{$('anWrap').classList.remove('on')}catch(e){}}if(!m){mtShown=false;$('mtOv').classList.remove('on')}};
   addEventListener('keydown',e=>{if($('mtOv').classList.contains('on')){e.stopImmediatePropagation();e.preventDefault()}},true);tick();setInterval(tick,30000)}
 
@@ -1380,7 +1380,7 @@ if(window.__MODELVIEW){document.querySelectorAll('.ov,#ovStart,#ovEnd,#hud,.hud'
 <script>/* 維護前 5 分鐘提醒：每週五 20:55–21:00（台灣時間）顯示倒數 */
 (()=>{const b=document.createElement('div');b.id='preMt';b.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99998;background:#f0b429;color:#14202d;font:700 16px/1.45 system-ui,sans-serif;padding:10px 18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none;text-align:center;max-width:92vw';document.body.appendChild(b);
 const tick=()=>{const n=new Date(Date.now()+(480+new Date().getTimezoneOffset())*60000),d=n.getDay(),h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
-if(d===5&&h===20&&m>=55){const L=(59-m)*60+(59-s)+1;b.textContent='⚠ 系統將於 '+Math.floor(L/60)+' 分 '+String(L%60).padStart(2,'0')+' 秒後進入維護（21:00–22:00），請儘快完成行程';b.style.display='block'}else b.style.display='none'};tick();setInterval(tick,1000)})();
+const nw=Date.now(),sp0=Date.parse('2026-12-26T06:50:00Z');if(nw>=sp0-300000&&nw<sp0){const L=Math.ceil((sp0-nw)/1000);b.textContent='⚠ 系統將於 '+Math.floor(L/60)+' 分 '+String(L%60).padStart(2,'0')+' 秒後進入臨時維護（14:50–14:55），請儘快完成行程';b.style.display='block'}else if(d===5&&h===20&&m>=55){const L=(59-m)*60+(59-s)+1;b.textContent='⚠ 系統將於 '+Math.floor(L/60)+' 分 '+String(L%60).padStart(2,'0')+' 秒後進入維護（21:00–22:00），請儘快完成行程';b.style.display='block'}else b.style.display='none'};tick();setInterval(tick,1000)})();
 </script>
 </body>
 </html>
