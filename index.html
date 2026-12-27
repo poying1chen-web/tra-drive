@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>台鐵駕駛：環島鐵路</title>
-<!-- build 2026-12-26 bugfix5 -->
+<!-- build 2026-12-27 bugfix6 -->
 <meta name="claude:search" content="在瀏覽器裡駕駛台鐵列車的 3D 模擬遊戲，可選區間車、自強號、太魯閣號、普悠瑪號等車型，依台鐵官方時刻表行駛全台環島路線。玩家要守號誌、控制速度，並把列車精準停在月台停車位置讓旅客上下車。類似鐵道模擬器或電車駕駛遊戲。">
 <meta name="theme-color" content="#0b1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1101,8 +1101,9 @@ function curStopK(){return tr.stopIdx}
 function doorBtn(){const k=tr.stopIdx,sch=SCH[k];if(!sch)return;const st=ST[sch.i];
   if(tr.doors){// 關門
     if(tr.doorT<8)return toast('旅客還在上下車','請稍候再關門');tr.doors=false;tr.closeT=1.6;for(let k=0;k<6;k++)setTimeout(()=>beep(1046,.16,.12),k*260);setTimeout(()=>doorSnd(false),1600);toast('關門','確認號誌後發車');$('bDoor').textContent='開門';$('bDoor').classList.remove('on');if(k===STOPS.length-1)finish();return}
-  if(tr.v>.05)return toast('列車還沒停妥','完全停止後才能開門');const err=tr.s-st.s;if(Math.abs(err)>10)return toast(`停車位置差 ${Math.abs(err).toFixed(1)} 公尺`,err>0?'超過停車位置：只能聯絡調度，這裡請倒車不了，往下一站開':'還沒到停車位置，慢慢往前對準');
+  if(tr.v>.05)return toast('列車還沒停妥','完全停止後才能開門');const err=tr.s-st.s;if(Math.abs(err)>10)return toast(`停車位置差 ${Math.abs(err).toFixed(1)} 公尺`,err>0?'超過停車位置太多，車門不能開：調度已把出發號誌改成綠燈，請直接開往下一站（本站記為未停車）':'還沒到停車位置，慢慢往前對準');
   if(tr.ran)return;const myL=latAt(tr.s),inSd=myL<-2||myL>TRACK2+2;if(inSd){const sd=myL<0?-1:1,PCs=PCFG(sch.i),arr=sd<0?PCs.L:PCs.R,k=Math.round((sd<0?-myL:myL-TRACK2)/9.95)-1;if(!(k>=0&&arr[k]==='I'&&Math.abs((sd<0?-myL:myL-TRACK2)-9.95*(k+1))<1))return toast('這股道旁邊沒有月台','側線不能開門，請開回本線再停靠');}
+  if(!inSd){const PCn=PCFG(sch.i),onR0=myL>2;if(!(onR0?PCn.nR:PCn.nL))return toast('這一側沒有月台',`${st.n} 站的月台在${onR0?'左側本線':'右側'}，這股道不能開門；請停在${platTxt(PLAT(sch.i),sch.i)}`);}
   const onR=inSd?myL<0:myL>2,pk=PLAT(sch.i);tr.dside=onR?1:-1;if(!inSd&&(onR?2:1)!==pk)penal(`${st.n} 站停錯月台（應停${platTxt(pk,sch.i)}）`,8);tr.doors=true;tr.doorT=0;tr.ran=true;tr.closeT=0;chime();doorSnd(true);{const PCd=PCFG(sch.i);if(inSd||(tr.dside<0?PCd.nL:PCd.nR)){paxAlight(sch.i,tr.dside);paxBoard(sch.i,tr.dside)}}$('bDoor').textContent='關門';$('bDoor').classList.add('on');
   const delay=Math.round(clock-(sch.arr??sch.dep));let pts=0;const ae=Math.abs(err);const sp=ae<.5?10:ae<1?9:ae<2?7:ae<4?5:ae<7?3:1;const tp=k===0?10:Math.abs(delay)<=15?10:Math.abs(delay)<=45?8:Math.abs(delay)<=90?5:Math.abs(delay)<=180?3:0;pts=sp+tp;
   REC.push({n:st.n,err,delay:k===0?0:delay,pts});toast(`${st.n} 站　停車誤差 ${err>=0?'+':''}${err.toFixed(2)} m`,k===0?'旅客上車中':`${delay>0?'晚':'早'}${Math.abs(delay)} 秒・得分 ${pts}／20`);
@@ -1138,8 +1139,9 @@ function updSignals(){// 閉塞：前行列車所在區間的號誌為紅，前�
   for(let i=0;i<SIG.length;i++){const sg=SIG[i],nx=SIG[i+1];const blockEnd=nx?nx.s:1e12;let asp='G';if(leader&&!leader.gone&&!leaderOnSide()){const tail=leader.s-leader.len;if(tail<blockEnd+40&&leader.s>sg.s)asp='R'}SIG[i].asp=asp}
   for(let i=0;i<SIG.length-1;i++)if(SIG[i].asp==='G'&&SIG[i+1].asp==='R')SIG[i].asp='Y';
   // 出發號誌：未到發車時刻前為紅燈（只在玩家本身停靠的站）
-  const sch=SCH[tr.stopIdx];if(sch&&sch.dep&&tr.s<=ST[sch.i].s+30){const ds=SIG.find(g=>g.k==='出發'&&g.st===sch.i);if(ds&&(clock<sch.dep-20||tr.doors||!tr.ran))ds.asp='R'}}
+  const sch=SCH[tr.stopIdx];if(sch&&sch.dep&&tr.s<=ST[sch.i].s+30){const ds=SIG.find(g=>g.k==='出發'&&g.st===sch.i);if(ds&&(tr.ran?(clock<sch.dep-20||tr.doors):tr.s-ST[sch.i].s<=10))ds.asp='R'}}
 function nextSig(){for(const sg of SIG)if(sg.s>tr.s+.5)return sg;return null}
+function mySig(){const ns=nextSig();if(!ns)return null;if(latAt(tr.s)>2||latAt(ns.s+40)>2)return null;if(leader&&leader.passed&&latAt(tr.s)>.5)return null;return ns}
 
 /* ================= 對向列車（視覺） ================= */
 // 待避列車：有島式月台外側股道的車站，常有區間車或其他列車停在待避線上等候通過
@@ -1158,7 +1160,7 @@ function physics(dt){const v=tr.v,kmh=v*3.6;let a=0;
   // ATP 介入
   if(tr.atp)a=Math.min(a,-T.brk*.85);
   a-=.012+(T.turbo?.000005:.000018)*v*v;if(v<=0&&a<0){tr.v=0;return}tr.v=Math.max(0,v+a*dt);tr.s+=tr.v*dt;tr.acc=a}
-function atpTick(dt){const kmh=tr.v*3.6,lim=limAt(tr.s,T),ns=latAt(tr.s)>2||(leader&&leader.passed&&latAt(tr.s)>.5)?null:nextSig();let allow=lim;
+function atpTick(dt){const kmh=tr.v*3.6,lim=limAt(tr.s,T),ns=mySig();let allow=lim;
   // 前方較低速限：依煞車曲線提前降低允許速度
   for(let d=50;d<1500;d+=50){const l2=limAt(tr.s+d,T);if(l2<allow){const vb=Math.sqrt((l2/3.6)**2+2*.6*d)*3.6;if(vb<allow)allow=Math.max(l2,vb)}}
   if(ns){const d=ns.s-tr.s-8;if(ns.asp==='R'){const vb=Math.sqrt(Math.max(0,2*.55*Math.max(0,d)))*3.6;allow=Math.min(allow,Math.max(d>0?15:0,vb))}else if(ns.asp==='Y'){const vb=Math.sqrt((45/3.6)**2+2*.55*Math.max(0,d))*3.6;allow=Math.min(allow,Math.max(45,vb))}}
@@ -1185,10 +1187,12 @@ function step(dt){clock+=dt;physics(dt);collideTick();derailTick();fallTick(dt);
   if(tr.s>ST[B].s+400&&!tr.done){finish()}}
 function overtakeTick(){const L=leader;if(!L||!L.local||L.gone||!running||tr.derail)return;const gap=L.s-tr.s,onMain=latAt(tr.s)<1,K=tr.ovk;
   if(!L.passed&&gap>0&&gap<4500&&onMain&&!K.near){K.near=1;toast(`前方 ${(gap/1000).toFixed(1)} 公里有區間車（第 ${L.no} 次）`,'追上時它會在車站待避線或對向線讓您超越',6000);say('前方有區間車')}
-  if(!L.passed&&L.dwell>0&&L.atSt!=null&&gap>0&&gap<3200&&!L.hold&&L.sx&&L.sxSt===L.atSt){L.hold=true;toast(`區間車第 ${L.no} 次在 ${ST[L.atSt].n} 站進入待避線`,'請留在本線，直接從旁邊超越',8000);say(`區間車在${ST[L.atSt].n}站待避，請由本線通過`)}
-  if(!L.passed&&L.dwell>0&&L.atSt!=null&&gap>0&&gap<3200&&!L.hold){L.hold=true;const x=XO.find(x=>x.a===0&&x.b===TRACK2&&x.s0>tr.s+30);toast(`區間車第 ${L.no} 次在 ${ST[L.atSt].n} 站待避`,x?`請在 ${x.st} 站道岔前按 D（右軌）切到右側軌道，從旁邊超越`:'請切到右側軌道超越',8000);say(`區間車在${ST[L.atSt].n}站待避，請切換到右側軌道超越`)}
+  if(!L.passed&&L.dwell>0&&L.atSt!=null&&gap>0&&gap<6500&&!L.hold&&L.sx&&L.sxSt===L.atSt){L.hold=true;toast(`區間車第 ${L.no} 次在 ${ST[L.atSt].n} 站進入待避線`,'請留在本線，直接從旁邊超越',8000);say(`區間車在${ST[L.atSt].n}站待避，請由本線通過`)}
+  if(!L.passed&&L.dwell>0&&L.atSt!=null&&gap>0&&gap<3200&&!L.hold&&L.noHold!==L.atSt){L.hold=true;const x=XO.find(x=>x.a===0&&x.b===TRACK2&&x.s0>tr.s+30);toast(`區間車第 ${L.no} 次停在 ${ST[L.atSt].n} 站本線讓您超越`,x?`請在 ${x.st} 站進站號誌前先按 D（右軌），走對向線從旁邊超越（切過去後本線紅燈不必理會）`:'請切到右側軌道超越',9000);say(`區間車在${ST[L.atSt].n}站待避，請切換到右側軌道超越`)}
   if(L.hold&&!L.passed&&tr.s-T.len>L.s+20){L.passed=true;L.hold=false;L.dwell=20;L.behind=true;if(L.sx&&L.sxSt===L.atSt){K.back=1;L.sxDone=1;toast('✔ 已超越區間車','區間車稍後由待避線駛回正線，繼續往下一站行駛',7000);say('已超越區間車')}else{toast('✔ 已超越區間車',`請在下一個道岔按 A（左軌）切回左側軌道（本線）`,7000);say('已超越區間車，請切回本線')}}
-  if(L.passed&&!K.back&&latAt(tr.s)<.2&&tr.lane===0){K.back=1;toast('已回到本線','繼續往下一站行駛',3500)}}
+  if(L.passed&&!K.back&&latAt(tr.s)<.2&&tr.lane===0){K.back=1;toast('已回到本線','繼續往下一站行駛',3500)}
+  if(L.hold&&!L.passed&&!(L.sx&&L.sxSt===L.atSt)&&tr.v<.3&&latAt(tr.s)<.5&&latAt(tr.s+300)<.5&&gap>0&&gap<900){const can=XO.some(x=>x.a===0&&x.b===TRACK2&&x.s0>tr.s+5&&x.s0+x.L<L.s-L.len);K.stuck=(K.stuck||0)+(can?0:1/60);
+    if(K.stuck>6){K.stuck=0;L.hold=false;L.dwell=4;L.noHold=L.atSt;toast(`區間車第 ${L.no} 次先開往下一站`,'這裡前方已經沒有道岔可以切到對向線，請跟在後面；下次聽到待避提示時，要在進站號誌前先按 D 切到右側軌道',9000);say('區間車先開往下一站，請跟在後面')}}else if(K)K.stuck=0}
 function approachTick(){const sch=SCH[tr.stopIdx];if(!sch||tr.ran||!running)return;const st=ST[sch.i],d=st.s-tr.s,v=tr.v;if(v<4)return;const dec=T.turbo?1.5:.7,bd=v*v/(2*dec)+(T.turbo?400:120);
   const pk=PLAT(sch.i),need=pk!==(tr.lane?2:1);if(tr.rP!==tr.stopIdx&&d<Math.max(4000,bd+2500)&&d>520){tr.rP=tr.stopIdx;if(need){say(`${st.n}站停靠第${platNo(sch.i,pk)}月台，請切換到${pk===2?'右側':'左側'}軌道`);toast(`⇆ ${st.n} 站停靠${platTxt(pk,sch.i)}`,`請在進站道岔前按 ${pk===2?'D（右軌）':'A（左軌）'}切換軌道`,7000)}}
   if(tr.rA!==tr.stopIdx&&d<Math.max(2000,bd+1500)&&d>bd){tr.rA=tr.stopIdx;say(`即將進站，${st.n}，第${platNo(sch.i,pk)}月台`);toast(`即將進站：${st.n}　${platTxt(pk,sch.i)}`,`距離 ${d>=1000?(d/1000).toFixed(1)+' 公里':Math.round(d)+' 公尺'}，再 ${((d-bd)/1000).toFixed(1)} 公里要開始減速`,5000)}
@@ -1200,7 +1204,7 @@ function hud(){approachTick();depotTick();overtakeTick();{const el=$('tbw');if(T
     el.innerHTML=h;el.style.display=h?'block':'none'}}else el.style.display='none'}const sch=SCH[tr.stopIdx];$('clk').textContent=hms(clock);if(sch){const st=ST[sch.i],d=st.s-tr.s;$('nxt').innerHTML=`下一停靠站 <b>${st.n}</b>　${d>1000?(d/1000).toFixed(1)+' km':Math.max(0,Math.round(d))+' m'}`;
     const due=tr.ran&&sch.dep?sch.dep:sch.arr??sch.dep,lab=tr.ran&&sch.dep?'發車':'到站';const df=Math.round(clock-due);$('dly').innerHTML=`預定${lab} ${hm(due)}　<span style="color:${df>30?'#ff8a8a':df<-30?'#8fd0ff':'#9df0a8'}">${df>0?'晚 '+df+' 秒':'早 '+(-df)+' 秒'}</span>`;
     $('stopV').textContent=Math.abs(d)<400?(d>=0?'還有 '+d.toFixed(1)+' m':'超過 '+(-d).toFixed(1)+' m'):'—'}
-  const ns=nextSig();if(ns){const c=ns.asp==='G'?'#2bff7a':ns.asp==='Y'?'#ffc21a':'#ff2a2a';$('sigV').innerHTML=`<span class="lamp" style="background:${c}"></span>${ns.asp==='G'?'進行':ns.asp==='Y'?'注意':'停止'} <small style="font-size:13px">${Math.round(ns.s-tr.s)} m</small>`}
+  const ns=mySig();if(!ns&&latAt(tr.s+40)>2){$('sigV').innerHTML=`<span class="lamp" style="background:#2bff7a"></span>對向線 進行`}else if(ns){const c=ns.asp==='G'?'#2bff7a':ns.asp==='Y'?'#ffc21a':'#ff2a2a';$('sigV').innerHTML=`<span class="lamp" style="background:${c}"></span>${ns.asp==='G'?'進行':ns.asp==='Y'?'注意':'停止'} <small style="font-size:13px">${Math.round(ns.s-tr.s)} m</small>`}
   const lim=limAt(tr.s,T);$('limV').textContent=`${lim}／${Math.round(tr.allow||lim)}`;drawSpeed(lim,tr.allow||lim);drawMiniLine()}
 function render(){if(!TRN){NY.tick();renderer.render(scene,camera);return}const q=at(tr.s);updChunks(tr.s);updSigLamps(tr.s);poseTrain(TRN,tr.s,latAt,1);if(tr.derail){const D=tr.derail;TRN.userData.cars.forEach((c,k)=>{const e0=Math.max(0,Math.min(1,(D.t-k*.09)/1.2)),e=e0*e0*(3-2*e0),h=-c.rotation.y,nx=-Math.sin(h),nz=Math.cos(h),sl=D.side*e*(2.4+(k%3)*.7);c.rotation.order='YXZ';c.rotation.y+=D.side*.3*Math.sin(k*1.9+1)*e;c.rotation.x=D.side*e*1.52;c.position.x+=nx*sl;c.position.z+=nz*sl;c.position.y+=Math.sin(e*Math.PI)*.9})}else TRN.userData.cars.forEach(c=>{c.rotation.x=0});{const d=tr.dA||0,pop=Math.min(1,d*5),sl=Math.max(0,(d-.18)/.82),e=sl*sl*(3-2*sl);const dside=tr.dside||-1;for(const L of TRN.userData.leaves||[]){const op=L.sz===dside?1:0;L.m.position.x=L.x0+L.sd*L.amt*e*op;L.m.position.z=L.sz*(1.479+.012+(L.plug?.07*pop*op:0))}}if(leader&&!leader.gone)poseTrain(leader.G,leader.s,leaderLat,1);
   const ug=ugAt(tr.s)||tunAt(tr.s);scene.background.set(ug?'#141414':'#9cc3e3');scene.fog.color.copy(scene.background);scene.fog.near=ug?60:1600;scene.fog.far=ug?420:19000;hemi.intensity=ug?.25:.75;sun.intensity=ug?0:1.15;ugLight.intensity=ug?.55:0;
