@@ -181,7 +181,11 @@ body.nycine>*:not(#gl):not(#nyOv):not(#nySkip):not(#nyFade):not(script){visibili
   <div class="an-item an-geo"><div class="an-t">🌲 新路線：阿里山林業鐵路（1/1 維護後上線）</div>
   <ul><li>開始畫面按「🌲 阿里山林業鐵路」切換路線：嘉義 → 阿里山 13 站、約 71.5 公里，762 公釐窄軌，路線依開放街圖實際軌道位置</li><li>真的爬山：海拔從嘉義 30 公尺爬到阿里山約 2,216 公尺，上坡會被拖慢、下坡要自己煞車，左上顯示海拔與坡度</li><li>獨立山螺旋繞三圈，上下層交會處下層鑽隧道；沿途從檳榔、竹林、柳杉到紅檜林，高處可以看到雲海</li><li>第一分道之字形折返：開到碰壁（止衝擋）前停穩，按「換向」（或 R 鍵）倒退開上下一段，共換向三次</li><li>在嘉義站等發車時，旁邊會有台鐵縱貫線列車進站</li></ul></div>
 <div class="an-item an-geo"><div class="an-t">🚉 1/1 維護更新內容</div>
-  <ul><li>新版 EMU900 區間車：車頭重新製作、一節三個車門</li><li>只有一座月台的 32 個車站改成島式月台，月台在兩條正線中間，兩條線都能停靠開門</li><li>EMU500 外觀換成更新後的樣子：藍色平頭車頭、中央貫通門、下緣黃黑斜紋，銀色車身配藍色帶，一節三個車門</li><li>EMU500 起步改用月台實際錄音的西門子 GTO 變頻器聲音；行駛時的沙沙聲、風聲降低</li></ul></div>
+  <ul><li>新版 EMU900 區間車：車頭重新製作、一節三個車門</li><li>只有一座月台的 32 個車站改成島式月台，月台在兩條正線中間，兩條線都能停靠開門</li><li>EMU500 外觀換成更新後的樣子：藍色平頭車頭、中央貫通門、下緣黃黑斜紋，銀色車身配藍色帶，一節三個車門</li><li>EMU500 起步改用月台實際錄音的西門子 GTO 變頻器聲音；行駛時的沙沙聲、風聲降低</li><li>新自強號 EMU3000 改用月台實際錄音的起步聲：變頻器音調隨車速往上爬</li><li>新自強號 EMU3000 新駕駛室：黑色寬儀表台、中央三面 MMI 螢幕（速度表、氣壓錶與檔位、列車狀態）、右手單柄主控制器</li></ul></div>
+<div class="an-item an-geo"><div class="an-t">🚇 新路線：高雄捷運（1/1 維護後上線）</div>
+  <ul><li>開始畫面可切換紅線、橘線、環狀輕軌，路線依開放街圖實際軌道位置</li><li>地下站有月台門、穿堂層、樓梯與出入口；高架站有站體與屋頂；中英文站名</li><li>標準軌、第三軌供電、右側行駛</li><li>高雄捷運電聯車依實車外觀製作：圓弧車頭、左右大擋風玻璃、高捷標誌、青綠色帶與白色波浪線、銀色不鏽鋼車身，一節四個車門</li></ul></div>
+<div class="an-item an-geo"><div class="an-t">🛠 BUG 修正與效能改善（1/1 維護後上線）</div>
+  <ul><li>修正 4 倍速或走對向線、側線過彎時，車廂之間拉開約 1 公尺的問題</li><li>減少畫面繪製次數（台北站從 922 次降到 549 次），Mac 等電腦不再那麼卡</li></ul></div>
 <div class="an-item an-geo"><div class="an-t">🛠 BUG 修正（12/27 已修復）</div>
   <ul><li>超越停在本線的區間車時，切到對向線後不再被本線紅燈擋住</li><li>停車超過停車位置太多、車門不能開時，出發號誌會轉綠燈，可以直接開往下一站</li><li>沒有月台的那一側不會再開門讓旅客下到軌道上</li></ul></div>
 
@@ -341,6 +345,7 @@ const EN={'基隆':"Keelung",'三坑':"Sankeng",'八堵':"Badu",'七堵':"Qidu",
 if(KM_LINE)for(const o of KMS[KMK])EN[o.n]=o.en;
 const EXPRESS=new Set(['基隆', '七堵', '汐止', '南港', '松山', '台北', '板橋', '樹林', '桃園', '中壢', '楊梅', '湖口', '竹北', '新竹', '竹南', '苗栗', '豐原', '台中', '彰化', '員林', '田中', '二水', '斗六', '斗南', '嘉義', '新營', '隆田', '善化', '台南', '岡山', '新左營', '高雄', '鳳山', '屏東', '潮州', '枋寮', '大武', '金崙', '太麻里', '知本', '台東', '關山', '池上', '富里', '玉里', '瑞穗', '光復', '鳳林', '壽豐', '花蓮', '新城', '和平', '南澳', '蘇澳新', '羅東', '宜蘭', '礁溪', '頭城', '福隆', '瑞芳']);
 const EXPRESS2=new Set(['七堵', '南港', '松山', '台北', '板橋', '樹林', '桃園', '中壢', '新竹', '苗栗', '豐原', '台中', '彰化', '員林', '嘉義', '台南', '新左營', '高雄', '屏東', '潮州', '台東', '池上', '玉里', '瑞穗', '光復', '花蓮', '新城', '蘇澳新', '羅東', '宜蘭', '礁溪', '瑞芳']);
+const KRT_TEAL='#25b79e';// 高雄捷運車身的青綠色（紅、橘線列車同一款塗裝）
 const TRAIN={EMU900:{n:'區間車',m:'EMU900',vmax:130,acc:.95,brk:1.05,cars:10,len:200,dwell:25,snd:'900',liv:{nose:'900',e9:1,d3:1,body:'#979ea5',roof:'#878e95',stripes:[[.33,.405,'#8cc63f']],nw:5,bi:1}},
   EMU3000:{n:'自強號',m:'EMU3000',vmax:130,acc:.8,brk:1.1,cars:12,len:240,dwell:45,snd:'3000',liv:{nose:'3000',e3:1,body:'#f5f6f7',roof:'#eceeef',grey:'#707376',stripes:[],lenF:1.45,taper:.32,drop:.55,chin:.05,tip:.34}},
   // 太魯閣號：白色車身、連續黑色窗帶、窗帶下方細橘線，子彈型車頭有黑色擋風玻璃與橘色弧線
@@ -353,7 +358,7 @@ const TRAIN={EMU900:{n:'區間車',m:'EMU900',vmax:130,acc:.95,brk:1.05,cars:10,
   // EMU500 區間車（更新塗裝）：銀色不鏽鋼車身、窗下藍色帶與窗上細藍線，一節三門；平頭藍色車頭、中央貫通門、下緣黃黑斜紋，4 輛一組、通常 8 輛併結
   EMU500:{n:'區間車',m:'EMU500',vmax:110,acc:.85,brk:1.0,cars:8,len:163,dwell:25,snd:'emu500',liv:{nose:'500',body:'#c3c8cd',roof:'#aeb3b8',stripes:[[.385,.415,'#1f4aa8'],[.705,.718,'#1f4aa8']],d3:1,bi:1,winH:1.0,winY:2.8,frame:'#3a4048',dmark:'#f2c200'}},
   // 高雄捷運、環狀輕軌（暫用車型，之後再做專屬外觀）
-  KRT:{n:'高雄捷運',m:'KRTC 電聯車',vmax:80,acc:1.0,brk:1.1,cars:3,len:66,dwell:25,snd:'900',liv:{nopan:1,shoe:1,noseLow:'#2b2e33',nose:'900',body:'#eef0f2',roof:'#d8dbde',stripes:[[.36,.41,KM_COL[KMK]||'#e2231a']],d3:1,bi:1}},
+  KRT:{n:'高雄捷運',m:'KRTC 電聯車',vmax:80,acc:1.0,brk:1.1,cars:3,len:66,dwell:25,snd:'900',liv:{nopan:1,shoe:1,nose:'krt',body:'#c9ced3',roof:'#b9bec3',stripes:[[.29,.40,KRT_TEAL]],d4:1,bi:1,frame:'#9aa0a6'}},
   KLRT:{n:'環狀輕軌',m:'輕軌列車',vmax:50,acc:1.1,brk:1.3,cars:2,len:34,dwell:20,snd:'900',liv:{nopan:1,noseLow:'#2b2e33',nose:'900',body:'#f4f5f6',roof:'#dfe2e5',stripes:[[.3,.38,'#7cc142']],bi:1}},
   ALS:{n:'阿里山林業鐵路',m:'DL-43',vmax:35,acc:.95,brk:.8,cars:5,len:60,dwell:40,snd:'dl',liv:{als:1,nose:'als'}},
   E1000:{n:'推拉式自強號',m:'E1000',vmax:130,acc:.55,brk:.95,cars:12,len:240,dwell:45,snd:'e1000',liv:{nose:'e1000',body:'#b9bec3',roof:'#a3a8ad',stripes:[[.16,.19,'#c8102e'],[.2,.4,'#ee7623']],locoStripes:[[.12,.15,'#c8102e'],[.155,.6,'#ee7623']],nw:9,loco:1,drop:.36,taper:.22,lenF:.62}}};
@@ -1254,7 +1259,7 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+E3BAND+'|
         f.box(.56,.62,.02,'#2a2f35',cx,2.72,sz*(Z-.002));                       // 車門旁小方窗
         f.box(.17,.17,.02,'#c8102e',cx-.14,3.27,sz*(Z-.002)).box(.3,.06,.02,'#5d6166',cx+.12,3.27,sz*(Z-.002)); // 台鐵公司標誌
         f.box(.13,.2,.02,'#3a3e43',dx+sg*.92,3.2,sz*(Z-.002))}}                // 車號
-    else if(LV.d3){const wh=LV.winH||1.05,wy=LV.winY||2.78,segs=[];for(let q=0;q<doors.length-1;q++){const a=doors[q+1]+.95,b=doors[q]-.95,m=(a+b)/2,ww=(b-a-.5)/2;segs.push([m-ww/2-.125,ww],[m+ww/2+.125,ww])}
+    else if(LV.d3||LV.d4){const wh=LV.winH||1.05,wy=LV.winY||2.78,segs=[];for(let q=0;q<doors.length-1;q++){const a=doors[q+1]+.95,b=doors[q]-.95,m=(a+b)/2,ww=(b-a-.5)/2;segs.push([m-ww/2-.125,ww],[m+ww/2+.125,ww])}
       const e0=doors[0]+.95,e1=CL/2-.9;if(!head)segs.push([(e0+e1)/2,e1-e0]);if(!tail)segs.push([-(e0+e1)/2,e1-e0]);
       for(const[cx,ww]of segs){if(LV.frame)f.box(ww+.14,wh+.12,.045,LV.frame,cx,wy,sz*Z);f.box(ww,wh,.05,LV.win||WIN,cx,wy,sz*(Z+.002));f.box(.05,wh,.055,'#8a9096',cx,wy,sz*(Z+.003))}}
     else if(LV.slit){const w0=-CL/2+3.7,w1=CL/2-3.7;for(let cx=w0+.34;cx<w1;cx+=.68)f.box(.27,1.05,.05,'#0b0e11',cx,2.86,sz*(Z+.002))}
@@ -1278,7 +1283,7 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+E3BAND+'|
     p.box(.12,.07,1.95,'#15181b',px-.4,5.52,0).box(.1,.07,.35,'#15181b',px-.4,5.45,1.1,.5,0,0).box(.1,.07,.35,'#15181b',px-.4,5.45,-1.1,-.5,0,0)}
   else if((LV.loco?loco:k%4===1)&&!LV.nopan){p.box(2.2,.16,1.6,'#5b6066',pantoX,loco?4.48:4.15,0);const y0=(loco?4.48:4.15)+.1,pt=loco?5.3:5.0,arm=(x1,y1,x2,y2,z,t)=>{const dx=x2-x1,dy=y2-y1;p.box(Math.hypot(dx,dy),t,t,'#3c4045',(x1+x2)/2,(y1+y2)/2,z,0,0,Math.atan2(dy,dx))};const kx=pantoX+.75,ky=y0+.42,hx=pantoX-.15;for(const sz of[-1,1])arm(pantoX-.75,y0,kx,ky,sz*.22,.07);arm(kx,ky,hx,pt-.05,0,.06);arm(pantoX-.55,y0,kx-.15,ky-.06,0,.035);p.box(.14,.06,.5,'#2a2d31',hx,pt-.04,0);p.box(.1,.08,1.7,'#2a2d31',hx,pt,0);for(const sz of[-1,1])p.box(.08,.06,.3,'#2a2d31',hx,pt-.06,sz*.97,.5*sz,0,0);for(const sz of[-1,1])p.g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX-.9,4.2,sz*.6).g(cyl(.07,.09,.3,8),'#d9c7a0',pantoX+.9,4.2,sz*.6)}
   if(!head)p.box(.5,2.7,2.2,'#141619',CL/2-.05,2.45,0);if(!tail)p.box(.5,2.7,2.2,'#141619',-CL/2+.05,2.45,0);
-  if(head||tail){const dir=head?1:-1,x0=dir*(CL/2-.3),N=LV.nose;if(!LV.e9)L.push(LV.e3?e3Nose(x0,dir):e900?nose900(W/2,.95,4.05,x0,dir,LV):N==='500'?nose500(W/2,.95,4.05,x0,dir,LV):noseLoft(W/2,.95,4.05,x0,dir,LV));
+  if(head||tail){const dir=head?1:-1,x0=dir*(CL/2-.3),N=LV.nose;if(!LV.e9)L.push(LV.e3?e3Nose(x0,dir):N==='krt'?noseKRT(W/2,.95,4.05,x0,dir,LV):e900?nose900(W/2,.95,4.05,x0,dir,LV):N==='500'?nose500(W/2,.95,4.05,x0,dir,LV):noseLoft(W/2,.95,4.05,x0,dir,LV));
     const lamp=(v,z,c,w=.34,hh=.12)=>{const a=noseAt(LV,.95,4.05,x0,dir,v);if(Math.abs(z)>a.hw-.12)z=Math.sign(z)*(a.hw-.12);p.box(.16,hh,w,c,a.x-dir*.02,a.y,z,0,0,dir*.9)};
     if(LV.e3){// 車頭下方深灰排障器：圓角斷面，往鼻尖收窄
       {const S=[],n=14;for(let k=0;k<=n;k++){const t=k/n,zl=1.25+2.1*t,f=Math.sqrt(Math.max(0,1-Math.pow(1-Math.min(1,t/.3),2))),w=Math.min(e3sec(Math.min(1,zl/E3.NOSE_L)).w*.72,E3.W/2-.5)*(.6+.4*f);S.push({x:x0+dir*(E3.NOSE_L-zl),hw:Math.max(.05,w),yb:.3+.25*(1-f),yt:.98,n:4})}
@@ -1316,6 +1321,7 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+E3BAND+'|
       p.box(.28,.56,2.5,'#2a2c30',x0+dir*.5,.66,0,0,0,dir*.16);p.box(.3,.05,2.52,'#6e7378',x0+dir*.54,.95,0);p.box(.3,.06,2.46,'#17191c',x0+dir*.45,.39,0,0,0,dir*.16);
       for(const z of[-.9,-.3,.3,.9])p.box(.32,.5,.06,'#1f2124',x0+dir*.52,.66,z,0,0,dir*.16);p.box(.9,.12,2.2,'#1e2023',x0+dir*.25,.98,0);
       p.box(.7,.16,.16,'#2f3236',x0+dir*.75,.88,0);p.box(.18,.3,.36,'#3a3d41',x0+dir*1.1,.88,0);p.box(.12,.12,.5,'#3a3d41',x0+dir*1.14,1.0,0)}
+    else if(N==='krt')krtFront(p,f,x0,dir);
     else if(N==='taroko'){for(const sz of[-1,1])lamp(.66,sz*.42,'#f6f9ff',.36,.14);lamp(.19,0,'#2a2d31',1.1,.18)}
     else if(N==='puyuma'){for(const sz of[-1,1]){lamp(.86,sz*.55,'#f6f9ff',.3,.16);lamp(.36,sz*.72,'#f6f9ff',.34,.14)}lamp(.83,0,'#ff9b2e',.4,.1)}
     else if(N==='e1000'){for(const sz of[-1,1])lamp(.27,sz*.7,'#f6f9ff',.26,.18);lamp(.84,0,'#f6f9ff',.3,.12);p.box(.45,.35,.5,'#26292d',x0+dir*(noseAt(LV,.95,4.05,0,1,.06).x+.15),1.05,0)}
@@ -1337,7 +1343,7 @@ function carGeo(TT,k){const head=k===0,tail=k===TT.cars-1,key=TT.m+'|'+E3BAND+'|
     else{p.box(.08,.25,.55,'#f4f8ff',x0+dir*.75,3.35,-.8).box(.08,.25,.55,'#f4f8ff',x0+dir*.75,3.35,.8).box(.08,.18,.5,'#ff3b30',x0+dir*.76,1.45,-.95).box(.08,.18,.5,'#ff3b30',x0+dir*.76,1.45,.95)}}
   L.push(p.build(),f.build());const g=mergeGeos(L);CARG.set(key,g);return g}
 // 車門位置：EMU900 一節三門（等距），其他車兩門
-function doorX(LV,CL){return LV.d3?[CL*.31,0,-CL*.31]:[CL/2-2.65,-CL/2+2.65]}
+function doorX(LV,CL){return LV.d4?[CL*.36,CL*.12,-CL*.12,-CL*.36]:LV.d3?[CL*.31,0,-CL*.31]:[CL/2-2.65,-CL/2+2.65]}
 // 可動車門門扇
 const LEAFG=new Map();function leafGeo(LV){const k=LV.nose+(LV.bi?'b':'');if(LEAFG.has(k))return LEAFG.get(k);const f=Parts(1),w=LV.bi?.63:1.26,B=LV.body||'#eef0f2';
   f.box(w,2.05,.035,B,0,0,0);if(LV.bi)f.box(.42,.95,.04,'#0e141a',0,.5,0).box(.02,2.05,.04,'#9aa1a8',w/2*(1),0,0);else if(LV.slit)f.box(.22,1.1,.04,'#0b0e11',0,.42,0);else f.box(.62,.95,.04,LV.win||'#0e141a',0,.5,0);
@@ -1365,6 +1371,51 @@ let E5CH=null;function e5chev(){if(E5CH)return E5CH;const Y0=1.08,Y1=1.74,ZM=1.3
     for(let i=1;i+1<P.length;i++)for(const q of[P[0],P[i],P[i+1],P[0],P[i+1],P[i]])pos.push(0,q[1],sg*q[0])}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return E5CH=g}
 // 區間車 EMU900：較短的斜面車頭，黑色擋風玻璃、黃色下緣
+// ===== 高雄捷運電聯車車頭（照片）：近乎平直的車頭、上方青綠色帶、三片深色窗（中間是逃生門）、窗下白色波浪帶、下方青綠帶有紅白車燈、銀色下裙 =====
+const KRTN={LEN:.72,BG:.06,TW:.1,TOP:.38,N1:4.2};
+// 正面塗裝：上半部銀灰、駕駛室周圍深灰、下方青綠色帶＋白色波浪線、底部細銀邊
+function krtFace(yb,yt,hw,dir){const h=yt-yb;return(x,y,z,sc)=>{const v=(y-yb)/h,u=sc.u==null?0:sc.u,az=Math.abs(z);
+  if(v<.06)return'#2a2e33';if(u<.5)return null;if(v<.1)return'#b8bdc2';if(v<krtWave(z*dir)+.025)return KRT_TEAL;return'#b9bec3'}}
+// 白色波浪帶下緣高度（正面，0～1）：一邊高、一邊低，在中間轉折
+const krtWave=zs=>.385-.055/(1+Math.exp(-zs*7));
+function noseKRT(hw,yb,yt,x0,dir,LV={}){const S=[],K=KRTN,LEN=K.LEN;for(let k=0;k<=14;k++){const u=k/14;S.push({x:x0+dir*u*LEN,hw:hw*(1-K.TW*Math.pow(u,1.8)),yb:yb+.02*u,yt:yt-K.TOP*Math.pow(u,1.5),n:7-(7-K.N1)*Math.pow(u,1.2),u})}
+  const FS=S[S.length-1];if(dir<0)S.reverse();const fc=krtFace(yb,yt,FS.hw,dir);
+  // 車頭側面（u<.5）延續車身：銀色、青綠腰帶
+  const CF=(x,y,z,sc)=>{const c=fc(x,y,z,sc);if(c)return c;const v=(y-yb)/(yt-yb);if(v>.29&&v<.40)return KRT_TEAL;if(v>.93)return'#b9bec3';return LV.body||'#c9ced3'};
+  return mergeGeos([loftGeo(S,140,CF,false,false),e9face(FS,140,dir,(x,y,z)=>fc(x,y,z,{u:1})||'#b9bec3',K.BG)])}
+// 正面零件：左右大片擋風玻璃、中間深色區與高捷標誌、上方中央頭燈、下方左右雙圓燈、雨刷、排障器與連結器
+function krtFront(p,f,x0,dir){const K=KRTN,yb=.95,h=3.1,hw=2.95/2*(1-K.TW),yb2=yb+.02,yt2=yb+h-K.TOP,cy=(yb2+yt2)/2,hh=(yt2-yb2)/2,n=K.N1,
+    FX=(y,z)=>{const r=Math.pow(Math.pow(Math.abs(z)/hw,n)+Math.pow(Math.abs(y-cy)/hh,n),1/n);return x0+dir*(K.LEN+K.BG*(1-Math.pow(Math.min(1,r),2.6))+.018)},
+    ZM=y=>hw*Math.pow(Math.max(0,1-Math.pow(Math.abs(y-cy)/hh,n)),1/n),
+    D=(r,c,y,z,t=.03)=>p.g(cyl(r,r,t,20),c,FX(y,z),y,z,0,0,Math.PI/2),B=(w,hh2,c,y,z,t=.02)=>p.box(t,hh2,w,c,FX(y,z),y,z);
+  // 沿正面曲面貼一塊網格（下緣、上緣可隨 z 變化），分界線才會平順
+  const surf=(z0,z1,ylo,yhi,c,lift=0)=>{const N=64,M=6,pos=[],idx=[];for(let q=0;q<=N;q++){const z=z0+(z1-z0)*q/N,a=ylo(z),b=yhi(z);for(let m=0;m<=M;m++){const y=a+(b-a)*m/M;pos.push(FX(y,z)-x0+dir*lift,y,z)}}
+    for(let q=0;q<N;q++)for(let m=0;m<M;m++){const a=q*(M+1)+m,b=a+M+1;if(dir<0)idx.push(a,b,a+1,a+1,b,b+1);else idx.push(a,a+1,b,a+1,b+1,b)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();p.g(g,c,x0,0,0)};
+  const WV=z=>yb+h*krtWave(z*dir),yw=WV(0),zmW=ZM(yb+h*.8)*.93;
+  // 底部細銀邊
+  surf(-ZM(yb+h*.09)*.99,ZM(yb+h*.09)*.99,()=>yb+h*.07,()=>yb+h*.12,'#b8bdc2');
+  // 駕駛室周圍深灰（下緣接白色波浪線，上緣到窗頂上方）
+  surf(-zmW,zmW,z=>WV(z)+h*.05,()=>yb+h*.84,'#3a3f46');
+  // 白色波浪帶
+  {const zm=ZM(yw)*.99;surf(-zm,zm,z=>WV(z),z=>WV(z)+h*.05,'#f4f6f7',.002)}
+  // 左右大片擋風玻璃（上深下淺兩層），中間保留深色區
+  const wv0=yb+h*.47,wv1=yb+h*.8,wm=(wv0+wv1)/2,wh=wv1-wv0,zo=Math.min(1.08,zmW-.09),zi=.19,ww=zo-zi,zc=(zo+zi)/2;
+  for(const sg of[-1,1]){B(ww,wh,'#1a2633',wm,sg*zc,.024);B(ww,wh*.3,'#121a24',wv1-wh*.15,sg*zc,.026)}
+  // 目的地 LED（左窗上緣橘色字）
+  const zw=dir>0?1:-1;B(.6,.14,'#0a0c0e',wv1-.12,zw*.6,.06);for(let q=0;q<8;q++)B(.05,.06,'#ff9a1a',wv1-.12,zw*(.38+q*.063),.075);
+  // 高捷標誌（中間深色區）：白底藍色 K
+  {const ly=yb+h*.6;B(.2,.2,'#f4f6f7',ly,0,.026);B(.045,.16,'#1f4fa8',ly,dir*.05,.03);for(const sy of[1,-1])p.box(.03,.04,.12,'#1f4fa8',FX(ly,0)+dir*.006,ly+sy*.04,-dir*.012,dir*sy*.78,0,0)}
+  // 下方左右雙圓燈（外紅、內白，金屬外圈）
+  const yl=yb+h*.27;for(const sg of[-1,1]){for(const[zz,c]of[[.82,'#f4f7ff'],[1.03,'#ff2a1e']]){D(.11,'#5c6268',yl,sg*zz,.02);D(.092,'#1b1f24',yl,sg*zz,.03);D(.075,c,yl,sg*zz,.045)}}
+  // 上方正中央頭燈
+  {const yh=yb+h*.9;D(.11,'#5c6268',yh,0,.02);D(.09,'#1b1f24',yh,0,.03);D(.07,'#fff6d8',yh,0,.045)}
+  // 雨刷：從窗下緣往上斜
+  for(const sg of[-1,1]){const pz=sg*.5,py=wv0+.03,A=1.05,L=.62;p.box(.03,.035,L,'#141619',FX(py,pz)+dir*.035,py+Math.sin(A)*L/2,pz+sg*Math.cos(A)*L/2,-sg*A,0,0)}
+  // 排障器、連結器
+  p.box(.2,.4,2.4,'#3a3e43',x0+dir*(K.LEN+.05),.62,0).box(.22,.05,2.42,'#7a8086',x0+dir*(K.LEN+.06),.83,0);
+  p.box(.7,.18,.22,'#2f3236',x0+dir*(K.LEN+.35),.8,0).box(.16,.32,.42,'#8a9096',x0+dir*(K.LEN+.72),.8,0);
+  for(const z of[-.55,.55])p.box(.3,.2,.3,'#2a2d31',x0+dir*(K.LEN+.18),.55,z)}
 function nose900(hw,yb,yt,x0,dir,LV={}){if(LV.e9)return nose900e(hw,yb,yt,x0,dir,LV);const h=yt-yb,LEN=.85,S=[];for(let k=0;k<=12;k++){const u=k/12;S.push({x:x0+dir*u*LEN,hw:hw*(1-.12*u*u),yb:yb+.05*u,yt:yt-.55*Math.pow(u,1.3),n:7-2*u})}
   // 鼻端用幾圈快速收窄的斷面收口，正面也是曲面的一部分，不再用扇形封口（避免正面出現交叉色塊）
   const FS=S[S.length-1];if(dir<0)S.reverse();
